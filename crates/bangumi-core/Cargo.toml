@@ -1,0 +1,7 @@
+[package]
+name = "bangumi-core"
+description = "Bangumi API models, request builders, cache rules and the bangumi-data dataset (UI-free)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true

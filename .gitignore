@@ -1,0 +1,35 @@
+/target
+**/*.rs.bk
+.DS_Store
+
+# Local tools and runtime data
+.idea/
+*.pid
+*.tmp
+.env
+.env.*
+*.log
+token.data
+login-pending.json
+redirect-endpoint.json
+gui.lock
+/settings.json
+/preferences.json
+/cache/
+/logs/mcp.jsonl
+/image-cache/
+/bangumi-data/
+
+# Private backups, signing keys and distribution output
+/dist/
+*.bundle
+*.msix
+*.dmg
+/Bangumi_*.zip
+*.p8
+*.p12
+*.pfx
+*.key
+*.key.pub
+*.pem
+__pycache__/
