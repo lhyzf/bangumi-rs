@@ -2,3 +2,11 @@ Bangumi 番组计划 (bangumi-rs)
 Copyright (C) 2026 猫苇
 GNU AGPL-3.0-or-later · https://github.com/lhyzf/bangumi-rs
 本项目不提供担保。完整许可见 LICENSE。
+
+界面组件与构建代码改编自 Argus，GPUI 补丁同步至 v0.10.1。
+Copyright Argus contributors · AGPL-3.0-or-later
+https://github.com/Ray-lea/Argus/tree/v0.10.1
+
+GPUI · Zed Industries · Apache-2.0 · https://github.com/zed-industries/gpui
+GPUI Kit · Copyright 2024-2026 Longbridge · Apache-2.0 · https://github.com/longbridge/gpui-kit
+上游框架修改说明随源码 vendor/ 各子目录的 ARGUS-PATCHES.md 提供。

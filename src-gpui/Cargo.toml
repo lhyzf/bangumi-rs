@@ -1,0 +1,15 @@
+[package]
+name = "bangumi"
+description = "Bangumi native desktop client"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lib]
+name = "bangumi_native"
+
+[dependencies]
+bangumi-view-logic.workspace = true
+gpui-kit = "=1.1.0"
+serde_json.workspace = true

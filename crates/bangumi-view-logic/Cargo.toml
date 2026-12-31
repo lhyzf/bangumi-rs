@@ -1,0 +1,10 @@
+[package]
+name = "bangumi-view-logic"
+description = "Renderer-independent view logic (no GPUI)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+bangumi-core.workspace = true
