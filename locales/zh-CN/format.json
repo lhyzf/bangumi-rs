@@ -1,0 +1,7 @@
+{
+  "missing": "—",
+  "dateTime": "{date} {time}",
+  "range": {
+    "times": "{from}–{to}"
+  }
+}

@@ -1,0 +1,23 @@
+[package]
+name = "bangumi-cli"
+description = "Command-line interface over the Bangumi service layer (JSON in/out)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lib]
+name = "bangumi_cli"
+path = "src/lib.rs"
+
+[[bin]]
+name = "bangumi-cli"
+path = "src/main.rs"
+
+[dependencies]
+bangumi-core.workspace = true
+bangumi-app.workspace = true
+bangumi-view-logic.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }

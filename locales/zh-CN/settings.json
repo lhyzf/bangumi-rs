@@ -1,0 +1,176 @@
+{
+  "sections": {
+    "appearance": "语言与外观",
+    "network": "网络",
+    "collection": "收藏与进度",
+    "motion": "动画",
+    "data": "bangumi-data 数据",
+    "cache": "缓存",
+    "debug": "调试",
+    "ai": "AI 访问"
+  },
+  "search": {
+    "placeholder": "搜索设置",
+    "noMatch": "没有匹配的设置"
+  },
+  "language": {
+    "title": "界面语言"
+  },
+  "appearance": {
+    "theme": {
+      "label": "主题",
+      "light": "浅色",
+      "dark": "深色"
+    },
+    "navDesc": "侧边导航栏默认仅显示图标，可单击左上角的 ☰ 展开。",
+    "navSide": "侧边",
+    "navTop": "顶部",
+    "coverShape": "封面形状",
+    "coverShapeDesc": "长方形封面会增加卡片高度，让右侧文字显示更多行。",
+    "coverSquare": "正方形",
+    "coverPortrait": "长方形",
+    "scaleTitle": "界面缩放",
+    "scaleDesc": "整体调整文字、图标与控件，范围 80%–150%。",
+    "fontSize": "字体大小",
+    "fontSizeDesc": "基础字号 11–20 px，标题与辅助文字按比例调整。",
+    "familyTitle": "界面字体",
+    "familyDesc": "用于常规界面文字。系统字体补充未覆盖的字符。",
+    "monoTitle": "等宽字体",
+    "monoDesc": "用于 MCP 启动命令。开发构建的网络请求窗口也用它显示请求和响应。",
+    "fontDefault": "默认（{name}）",
+    "fontMissing": "未找到字体“{name}”，正在使用默认字体。",
+    "fontUnsuitable": "字体“{name}”无法显示界面文字，正在使用默认字体。"
+  },
+  "fonts": {
+    "search": "搜索字体",
+    "monoDesc": "列表只显示等宽字体，方便对齐命令和多行文本。",
+    "loading": "正在读取已安装的字体…",
+    "noMatch": "没有匹配的字体",
+    "sampleTitle": "收视进度与收藏",
+    "sample": "查看收视进度、整理收藏与评分，随时浏览条目与放送时间表。",
+    "lacksScript": "此字体仅覆盖部分界面文字，其他字符由系统字体显示。",
+    "proportionalDigits": "此字体的数字宽度不一，读数变化时可能左右晃动。",
+    "notMonospaced": "此字体的字符宽度不一，多行文本可能无法对齐。",
+    "apply": "应用"
+  },
+  "debug": {
+    "statusBar": "显示底部状态栏",
+    "statusBarDesc": "在窗口底部显示版本号和缓存大小，可选显示内存占用。",
+    "showMemory": "显示内存使用量",
+    "showMemoryDesc": "在底部状态栏显示应用内存占用"
+  },
+  "network": {
+    "proxyTitle": "网络代理",
+    "proxyDesc": "选择访问 Bangumi 接口、图片和放送数据时使用的代理。",
+    "proxy": {
+      "none": "不使用",
+      "system": "系统代理",
+      "custom": "自定义"
+    },
+    "customProxy": "自定义代理",
+    "customProxyDesc": "网络请求使用的代理地址，例如 http://127.0.0.1:7890"
+  },
+  "collection": {
+    "epsBatch": "收藏改为看过时批量标记章节",
+    "epsBatchDesc": "将所有正片章节标记为看过（仅详情页有效）",
+    "subjectComplete": "看完后提示评价",
+    "subjectCompleteDesc": "将最后一话标为看过时，自动打开评分和吐槽窗口。",
+    "progressOrder": "进度排序",
+    "progressOrderDesc": "按放送时间或最近修改时间排列进度卡片"
+  },
+  "motion": {
+    "ui": {
+      "title": "界面动画",
+      "desc": "页面和弹窗的过渡、滑动的选中标记，以及图标的动效。默认跟随系统的“动画效果”设置。"
+    },
+    "background": {
+      "title": "后台窗口低功耗",
+      "desc": "开启后，未激活窗口的刷新率限制在约 30 帧/秒。更改后需重启应用。系统节能和温控仍可能限制帧率。",
+      "pendingOff": "当前窗口仍有约 30 帧/秒的后台限制。重启应用后解除限制。",
+      "pendingOn": "当前窗口尚未限制后台帧率。重启应用后将限制在约 30 帧/秒。"
+    },
+    "acceleration": {
+      "title": "硬件加速",
+      "desc": "使用 GPU 绘制界面。关闭后改用软件渲染，可能增加 CPU 占用。"
+    },
+    "gpu": {
+      "title": "渲染 GPU",
+      "desc": "指定硬件加速使用的 GPU。默认跟随系统选择；所选 GPU 不可用时自动换用其他可用 GPU。",
+      "auto": "自动",
+      "numbered": "{name} #{index}",
+      "unavailable": "{name}（不可用）"
+    }
+  },
+  "data": {
+    "useData": "使用 bangumi-data",
+    "useDataDesc": "使用本地数据集查询放送站点并估算放送时间。",
+    "airSites": "显示番剧放送网站",
+    "airSitesDesc": "在进度卡片的右键菜单和章节页显示可用站点。",
+    "biliApp": "优先用哔哩哔哩客户端打开",
+    "biliAppDesc": "找不到对应的番剧季时，保留网页链接。",
+    "airTime": "估算放送时间",
+    "airTimeDesc": "在进度页显示根据 bangumi-data 推算的放送时刻。",
+    "version": "数据版本",
+    "versionNone": "无数据",
+    "versionUnknown": "未知",
+    "versionNoneHint": "尚未下载数据集：点击下方“检查更新”下载。",
+    "updated": "上次更新日期",
+    "neverUpdated": "从未更新",
+    "autoDownload": "自动更新数据集",
+    "autoDownloadDesc": "按间隔检查并在发现新版本时下载数据集",
+    "days": "天",
+    "interval": "检查更新间隔天数",
+    "intervalDesc": "0–90 天，0 表示每次启动都检查",
+    "checkUpdate": "检查更新",
+    "forceUpdate": "强制更新",
+    "sitesTitle": "设置放送站点",
+    "sitesDesc": "选择启用的放送站点与顺序",
+    "openSites": "设置站点…"
+  },
+  "cache": {
+    "title": "条目、进度与图片缓存",
+    "size": "本地缓存 {size}",
+    "clear": "清除缓存"
+  },
+  "ai": {
+    "enable": "允许 AI 客户端访问",
+    "enableDesc": "允许本机的 AI 客户端通过 MCP 查询收藏、进度、条目和时间表。写操作需单独授权。",
+    "scope": "MCP 不提供登录令牌、删除收藏或修改设置的工具。",
+    "write": "允许写操作",
+    "writeDesc": "仅在你手动开启后，AI 才可通过 MCP 修改收藏状态、评分、留言和观看进度。",
+    "log": "记录调用日志",
+    "logDesc": "在 logs/mcp.jsonl 记录客户端名称、时间、操作、工具名、权限决定、耗时、结果和错误类别。不会记录参数、回复或错误原文。",
+    "openLogFolder": "打开日志文件夹",
+    "state": {
+      "on": "已开启",
+      "off": "已关闭",
+      "checking": "正在检查"
+    },
+    "status": {
+      "title": "访问状态",
+      "off": "未开启，AI 客户端无法连接。",
+      "noLog": "调用日志已关闭，无法显示最近的 MCP 活动。",
+      "none": "暂无 MCP 活动记录。",
+      "last": "上次访问　{client} · {time} · {outcome}",
+      "unknownClient": "未知客户端",
+      "allowed": "已允许",
+      "denied": "已拒绝",
+      "failed": "已允许，执行失败"
+    },
+    "prompt": {
+      "title": "交给 AI 配置",
+      "desc": "复制以下指令，发送给可执行命令或编辑文件的 AI 客户端，由其将 Bangumi 写入自身的 MCP 配置。",
+      "copy": "复制指令",
+      "what": " AI 指令",
+      "text": "请将 Bangumi 添加为本机的 MCP 服务器（名称 bangumi，传输方式 stdio，命令 `{program}`，参数 `{args}`），写入当前 AI 客户端的 MCP 配置，并说明如何重新加载使其生效。"
+    },
+    "client": {
+      "title": "客户端配置",
+      "desc": "在 AI 客户端的 MCP 设置中添加以下命令（stdio）。客户端连接时会自动启动。",
+      "copyConfig": "复制配置",
+      "copyCommand": "复制命令",
+      "config": " MCP 配置",
+      "command": "启动命令"
+    }
+  }
+}

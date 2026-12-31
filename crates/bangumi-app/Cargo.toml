@@ -1,0 +1,35 @@
+[package]
+name = "bangumi-app"
+description = "Application layer: HTTP transport, storage, services (UI-free)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+bangumi-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+bangumi-view-logic.workspace = true
+ureq = "2"
+chrono = { version = "0.4", default-features = false, features = ["std"] }
+# Match ureq::Request::send_form in the debug HTTP inspector.
+form_urlencoded = "1"
+sysinfo = "0.30"
+# Cover and avatar validation shares GPUI's codecs, plus JPEG for the CDN.
+# Avoid enabling image's unrelated offline encoders and scientific formats.
+image = { version = "0.25", default-features = false, features = ["bmp", "gif", "ico", "jpeg", "png", "webp"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+system-configuration = "0.6"
+libc = "0.2"
+# The token vault: login Keychain generic-password items (`crate::secret`).
+security-framework = "2"
+
+[target.'cfg(target_os = "windows")'.dependencies]
+winreg = "0.55"
+# Read the OS connectivity state through the WinRT Network List Manager.
+windows = { version = "0.62", features = ["Networking_Connectivity", "Win32_System_WinRT"] }
+
+[dev-dependencies]
+tempfile = "3"

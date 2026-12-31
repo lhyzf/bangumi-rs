@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/bangumi-core", "crates/bangumi-view-logic", "src-gpui"]
+members = ["crates/bangumi-core", "crates/bangumi-app", "crates/bangumi-view-logic", "crates/bangumi-cli", "src-gpui"]
 exclude = ["vendor/gpui", "vendor/gpui_platform_windows", "vendor/gpui_renderer_d3d11"]
 
 [workspace.package]
@@ -19,6 +19,7 @@ gpui_renderer_d3d11 = { path = "vendor/gpui_renderer_d3d11" }
 
 [workspace.dependencies]
 bangumi-core = { path = "crates/bangumi-core" }
+bangumi-app = { path = "crates/bangumi-app" }
 bangumi-view-logic = { path = "crates/bangumi-view-logic" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

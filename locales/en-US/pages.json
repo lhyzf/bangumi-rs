@@ -1,0 +1,183 @@
+{
+  "name": {
+    "progress": "Progress",
+    "collection": "Collection",
+    "calendar": "Schedule",
+    "search": "Search",
+    "episode": "Episodes",
+    "detail": "Details",
+    "settings": "Settings",
+    "about": "About",
+    "user": "User",
+    "login": "Sign In"
+  },
+  "progress": {
+    "collectTip": "Collect",
+    "barTip": "{watched} / {total}",
+    "barTipBook": "Chap. {watched} / {total}",
+    "empty": "No watch progress yet",
+    "loading": "Loading watch progress…",
+    "needLogin": "Sign in to see your watch progress",
+    "noSites": "No streaming sites",
+    "order": {
+      "label": "Sort by",
+      "airTime": "Air time",
+      "modified": "Last modified"
+    },
+    "filter": {
+      "all": "All",
+      "book": "Book",
+      "anime": "Anime",
+      "real": "Real"
+    },
+    "summary": {
+      "noEps": "No episodes",
+      "notAired": "Not yet aired",
+      "airedN": "Updated to {count}",
+      "allN": "All {count}",
+      "notWatched": "Not watched yet",
+      "watchedN": "Watched {count}",
+      "pair": "{watch} / {air}"
+    },
+    "update": "Update",
+    "watchedDone": "All watched"
+  },
+  "collection": {
+    "groupTitle": "{status} ({count})",
+    "loading": "Loading collection…",
+    "empty": "No collection in this category",
+    "failed": "Could not load collection. Refresh to retry.",
+    "needLogin": "Sign in to see your collection"
+  },
+  "calendar": {
+    "order": {
+      "label": "Group and sort",
+      "group": "Group by",
+      "sort": "Sort by",
+      "weekday": "Weekday",
+      "collection": "Collection status",
+      "score": "Score",
+      "rank": "Rank",
+      "watching": "Watching"
+    },
+    "ranked": "Ranked",
+    "unranked": "Unranked",
+    "uncollected": "Not collected",
+    "unknownStatus": "Unknown collection status",
+    "watching": "{count} watching",
+    "loading": "Loading schedule…",
+    "empty": "No schedule data"
+  },
+  "search": {
+    "resultCount": {
+      "one": "{count} result",
+      "other": "{count} results"
+    },
+    "empty": "No results",
+    "finished": "No more results",
+    "failed": "Load failed — scroll to the bottom to retry",
+    "placeholder": "Keyword | Subject ID"
+  },
+  "episode": {
+    "loading": "Loading subject…",
+    "empty": "No subject yet",
+    "unavailable": "Subject not found or access restricted.",
+    "failed": "Could not load this subject. Refresh to retry.",
+    "noEps": "No episodes",
+    "markUpToHere": "Watch up to here",
+    "sites": "Streaming sites",
+    "startDate": "Starts: {value}",
+    "saleDate": "Sale date: {value}",
+    "releaseDate": "Release date: {value}",
+    "publishDate": "Publish date: {value}",
+    "updateDay": "Updates: {value}",
+    "readingProgress": "Reading progress",
+    "rowLabel": {
+      "startDate": "Starts",
+      "saleDate": "Sale date",
+      "releaseDate": "Release date",
+      "publishDate": "Publish date",
+      "updateDay": "Updates"
+    },
+    "collectAction": "Collect",
+    "openWeb": "Visit web page",
+    "shareButton": "Share",
+    "interest": "{wish} Plan to Watch/{collect} Watched/{doing} Watching/{onHold} On Hold/{dropped} Dropped",
+    "info": {
+      "nameCn": "Chinese title: {value}",
+      "airDate": "Air date: {value}",
+      "duration": "Duration: {value}"
+    },
+    "discussion": "Discussion (+{count})",
+    "share": {
+      "copyLink": "Copy subject link",
+      "copySubjectId": "Copy subject ID",
+      "openOther": "More sharing options"
+    }
+  },
+  "detail": {
+    "nameLabel": "Original title: ",
+    "info": "Subject info",
+    "summary": "Summary",
+    "characters": "Characters",
+    "staff": "Cast & staff",
+    "blogs": "Reviews",
+    "topics": "Discussion board",
+    "lastReply": "Last reply: {time}",
+    "row": {
+      "nameCn": "Chinese name: {value}",
+      "type": "Category: {value}",
+      "airStart": "Airs from: {value}",
+      "airWeekday": "Airs on: {value}",
+      "eps": "Episodes: {value}",
+      "saleDate": "Sale date: {value}",
+      "releaseDate": "Release date: {value}",
+      "issueDate": "Publication date: {value}"
+    },
+    "rowLabel": {
+      "nameCn": "Chinese name",
+      "type": "Category",
+      "airStart": "Airs from",
+      "airWeekday": "Airs on",
+      "eps": "Episodes",
+      "saleDate": "Sale date",
+      "releaseDate": "Release date",
+      "issueDate": "Publication date"
+    }
+  },
+  "user": {
+    "notLoggedIn": "Not signed in",
+    "name": "Username: {value}"
+  },
+  "about": {
+    "versionLine": "Version: Bangumi (unofficial) v{version}",
+    "edition": "{version} · Remake",
+    "tagline": "A fast, clean desktop client for Bangumi.tv.",
+    "credit": "Built with Rust and GPUI. Design inspired by Argus.",
+    "artworkCredit": "App icon and illustrations used with permission from {artist}.",
+    "copyrightBangumi": "© 2008-2026 Bangumi (a.k.a.Chobits), some rights reserved",
+    "copyrightAuthor": "© 2026 {author}",
+    "whatsNew": "What's new",
+    "support": "Project and support",
+    "licenseDesc": "Licensed under AGPL-3.0-or-later without warranty. See NOTICE for third-party credits.",
+    "links": {
+      "repoTitle": "Source repository",
+      "repoDesc": "Source, issues and discussion live in the GitHub repository",
+      "repoAction": "Open repository",
+      "dataTitle": "Data source",
+      "dataDesc": "Daily schedule and streaming sites come from the community dataset bangumi-data",
+      "dataAction": "Open project",
+      "licenseTitle": "License",
+      "licenseAction": "View license"
+    },
+    "community": {
+      "website": "Official website",
+      "repository": "GitHub repository",
+      "issues": "Issues",
+      "releases": "Releases"
+    }
+  },
+  "login": {
+    "tagline": "Sign in to sync watch progress, collection and ratings"
+  }
+}

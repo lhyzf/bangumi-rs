@@ -1,0 +1,69 @@
+{
+  "subject": "Subject",
+  "subjectType": {
+    "all": "All",
+    "book": "Book",
+    "anime": "Anime",
+    "music": "Music",
+    "game": "Game",
+    "real": "Real"
+  },
+  "collectionType": {
+    "wish": {
+      "watch": "Plan to Watch",
+      "read": "Plan to Read",
+      "listen": "Plan to Hear",
+      "play": "Plan to Play"
+    },
+    "collect": {
+      "watch": "Watched",
+      "read": "Read",
+      "listen": "Heard",
+      "play": "Played"
+    },
+    "do": {
+      "watch": "Watching",
+      "read": "Reading",
+      "listen": "Hearing",
+      "play": "Playing"
+    },
+    "onHold": "On Hold",
+    "dropped": "Dropped"
+  },
+  "epStatus": {
+    "queue": "Plan to Watch",
+    "watched": "Watched",
+    "drop": "Dropped",
+    "remove": "Undo"
+  },
+  "epType": {
+    "main": "Main",
+    "special": "Special",
+    "op": "OP",
+    "ed": "ED",
+    "previewPromo": "Trailer/Promo/CM",
+    "mad": "MAD",
+    "other": "Other"
+  },
+  "weekday": {
+    "1": "Monday",
+    "2": "Tuesday",
+    "3": "Wednesday",
+    "4": "Thursday",
+    "5": "Friday",
+    "6": "Saturday",
+    "7": "Sunday"
+  },
+  "rating": {
+    "1": "Unwatchable",
+    "2": "Very Bad",
+    "3": "Bad",
+    "4": "Below Average",
+    "5": "Mediocre",
+    "6": "Fair",
+    "7": "Recommended",
+    "8": "Highly Recommended",
+    "9": "Masterpiece",
+    "10": "Transcendent (rate with care)"
+  }
+}

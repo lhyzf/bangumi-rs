@@ -1,7 +1,7 @@
 Bangumi 番组计划 (bangumi-rs)
 Copyright (C) 2026 猫苇
 GNU AGPL-3.0-or-later · https://github.com/lhyzf/bangumi-rs
-本项目不提供担保。完整许可见 LICENSE。
+本项目不提供担保。完整许可见 LICENSE，依赖版本、来源和许可正文见 THIRD-PARTY-NOTICES.txt。
 
 界面组件与构建代码改编自 Argus，GPUI 补丁同步至 v0.10.1。
 Copyright Argus contributors · AGPL-3.0-or-later
@@ -10,3 +10,35 @@ https://github.com/Ray-lea/Argus/tree/v0.10.1
 GPUI · Zed Industries · Apache-2.0 · https://github.com/zed-industries/gpui
 GPUI Kit · Copyright 2024-2026 Longbridge · Apache-2.0 · https://github.com/longbridge/gpui-kit
 上游框架修改说明随源码 vendor/ 各子目录的 ARGUS-PATCHES.md 提供。
+
+ekibun 已授权 bangumi-rs 使用应用图标和五张插图
+welcome.png、err_401.png、empty.png、err_404.png 和 akkarin.jpg。
+https://bgm.tv/user/ekibun
+可选数据集 bangumi-data 由社区另行提供，未随程序打包。
+https://github.com/bangumi-data/bangumi-data
+
+Additional MIT notices for packages distributed without a root license file
+
+objc2 family, objc-sys, block2 · Copyright (c) Steven Sheldon
+rust-i18n-macro and rust-i18n-support · Copyright (c) 2021 Longbridge
+seahash · Copyright (c) ticki and Tom Almeida
+taffy · Copyright (c) 2018 Visly Inc.
+Copyright (c) 2026 Taffy Authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

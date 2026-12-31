@@ -1,0 +1,69 @@
+{
+  "login": {
+    "unconfigured": "This build has no Bangumi OAuth credentials. Use a build with sign-in configured.",
+    "done": "Signed in.",
+    "failed": "Couldn't sign in. {error}",
+    "confirm": "Sign In",
+    "guest": "Continue as guest",
+    "retry": "Try Again",
+    "already": "You are already signed in. Sign out first to sign in again or switch accounts."
+  },
+  "logout": {
+    "title": "Sign out?",
+    "body": "This clears the sign-in state and any unsynced local changes on this device; your collection and ratings stay on your Bangumi account.",
+    "confirm": "Sign out",
+    "done": "Signed out.",
+    "failed": "Couldn't sign out. {error}"
+  },
+  "needLogin": "Please sign in first.",
+  "offline": "No network connection!",
+  "failed": "Couldn't complete the operation. {error}",
+  "refresh": {
+    "done": "Refreshed."
+  },
+  "mark": {
+    "inProgress": "Marking {name} as {status}…",
+    "epDone": "Marked ep. {sort} as {status}.",
+    "batchDone": {
+      "one": "Marked {count} episode as watched.",
+      "other": "Marked {count} episodes as watched."
+    },
+    "collectionDone": "Marked {name} as {status}.",
+    "progressDone": "Marked progress of {name}.",
+    "progressUnchanged": "Progress is unchanged; nothing to update.",
+    "noEpisodes": "No episodes to mark.",
+    "selectStatus": "Choose a collection status first."
+  },
+  "copy": {
+    "link": "Copied the subject link.",
+    "subjectId": "Copied the subject ID."
+  },
+  "copied": "Copied {what}.",
+  "copyWhat": {
+    "title": "title",
+    "original": "original title",
+    "info": "subject info"
+  },
+  "cache": {
+    "clearDone": "Cleared the cache."
+  },
+  "dataUpdate": {
+    "upToDate": "Already the latest version.",
+    "updated": "Downloaded the data ({version}).",
+    "checkFailed": "Couldn't get the latest version. {error}",
+    "forceHint": "A forced update may work.",
+    "downloadFailed": "Couldn't download the data. {error}"
+  },
+  "network": {
+    "demoCalendar": "The network is unavailable; the schedule shows demo data (check the proxy in Settings)."
+  },
+  "sites": {
+    "saved": "Saved the streaming site settings."
+  },
+  "menu": {
+    "changeStatus": "Change collection status",
+    "type": "Type",
+    "category": "Category",
+    "copyNamed": "Copy {what}"
+  }
+}

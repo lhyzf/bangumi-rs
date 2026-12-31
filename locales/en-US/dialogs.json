@@ -1,0 +1,27 @@
+{
+  "collectionEdit": {
+    "commentPlaceholder": "Say something…",
+    "rating": "Rating: {value}",
+    "comment": "Comment:",
+    "private": "Private",
+    "submitting": "Submitting…",
+    "submit": "Confirm"
+  },
+  "sites": {
+    "title": "Set streaming sites",
+    "hint": "Check a site to enable it; drag the handle to reorder",
+    "kindVideo": "Video",
+    "kindResource": "Resource",
+    "kindInfo": "Info",
+    "kindOther": "Other"
+  },
+  "login": {
+    "title": "Sign in to Bangumi",
+    "waiting": "The authorization page is open in your browser. Finish there and you will return here automatically.",
+    "exchanging": "Signing in…",
+    "denied": "Authorization was declined or cancelled. You can try again.",
+    "timeout": "Timed out waiting for the authorization. You can try again.",
+    "invalid": "The sign-in callback did not check out. You can try again.",
+    "failed": "Couldn't finish signing in. You can try again."
+  }
+}

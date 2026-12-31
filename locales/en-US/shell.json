@@ -1,0 +1,23 @@
+{
+  "nav": {
+    "collapse": "Collapse navigation",
+    "expand": "Expand navigation",
+    "resize": "Resize the navigation bar",
+    "positionMenu": "Navigation bar position",
+    "sideLabel": "Side navigation",
+    "topLabel": "Top navigation"
+  },
+  "caption": {
+    "pin": "Always on top",
+    "unpin": "Turn off always on top"
+  },
+  "statusbar": {
+    "cache": "Cache",
+    "memory": "Memory"
+  },
+  "pageBar": {
+    "more": "More",
+    "refresh": "Refresh",
+    "networkError": "Network error"
+  }
+}

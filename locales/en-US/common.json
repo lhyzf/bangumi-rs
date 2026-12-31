@@ -1,0 +1,24 @@
+{
+  "appTitle": "Bangumi",
+  "cancel": "Cancel",
+  "close": "Close",
+  "copy": "Copy",
+  "cut": "Cut",
+  "enable": "Enable",
+  "loading": "Loading…",
+  "noCover": "No cover",
+  "on": "On",
+  "off": "Off",
+  "paste": "Paste",
+  "restoreDefault": "Restore Defaults",
+  "save": "Save",
+  "search": "Search",
+  "selectAll": "Select All",
+  "settingSwitch": "Settings switch",
+  "languageSystem": "Follow system",
+  "subjectId": "Subject ID",
+  "languageName": {
+    "zhCN": "简体中文",
+    "enUS": "English"
+  }
+}

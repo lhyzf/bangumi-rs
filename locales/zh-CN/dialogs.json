@@ -1,0 +1,27 @@
+{
+  "collectionEdit": {
+    "commentPlaceholder": "吐槽一下…",
+    "rating": "评分：{value}",
+    "comment": "吐槽：",
+    "private": "私密",
+    "submitting": "正在提交…",
+    "submit": "确认"
+  },
+  "sites": {
+    "title": "设置放送站点",
+    "hint": "勾选启用站点；拖动左侧把手调整顺序",
+    "kindVideo": "视频",
+    "kindResource": "资源",
+    "kindInfo": "信息",
+    "kindOther": "其他"
+  },
+  "login": {
+    "title": "登录 Bangumi",
+    "waiting": "已在浏览器打开授权页面。完成授权后将自动返回客户端。",
+    "exchanging": "正在登录…",
+    "denied": "授权被拒绝或已取消，可重试。",
+    "timeout": "等待授权超时，可重试。",
+    "invalid": "登录回调校验未通过，可重试。",
+    "failed": "无法完成登录，可重试。"
+  }
+}

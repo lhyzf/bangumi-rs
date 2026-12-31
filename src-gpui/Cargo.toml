@@ -5,11 +5,46 @@ version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
+default-run = "bangumi"
+
+[features]
+microsoft-store = ["bangumi-core/microsoft-store"]
 
 [lib]
 name = "bangumi_native"
 
 [dependencies]
+bangumi-core.workspace = true
+bangumi-app.workspace = true
 bangumi-view-logic.workspace = true
+bangumi-cli = { path = "../crates/bangumi-cli" }
 gpui-kit = "=1.1.0"
+serde.workspace = true
 serde_json.workspace = true
+ureq = "2"
+futures = "0.3"
+
+# Keep NSWindow.level access on the same objc2 version as gpui-fast-macos.
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+
+# DirectWrite: the Windows font enumeration Argus reads (English name, the
+# interface language's name, glyph coverage and usability). The WinRT share
+# pane (`app::share_url`) rides the same crate through
+# `IDataTransferManagerInterop`.
+[target.'cfg(target_os = "windows")'.dependencies]
+windows = { version = "0.62", features = [
+    "Win32_Graphics_DirectWrite",
+    "Win32_Foundation",
+    "Win32_System_WinRT",
+    "Win32_UI_Shell",
+    "ApplicationModel_DataTransfer",
+    "Foundation",
+] }
+
+# UI integration tests run real GPUI windows headless (`tests/copy_key.rs`).
+[dev-dependencies]
+gpui-kit = { version = "=1.1.0", features = ["test-support"] }
+
+[build-dependencies]
+embed-resource = "3"

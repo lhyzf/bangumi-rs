@@ -1,7 +1,24 @@
 # Bangumi
 
-番组计划桌面客户端的 Rust 工作区。使用 Rust 1.100 或更高版本，执行 `cargo test --workspace --locked` 验证基础库。
+适用于 Windows 和 macOS 的非官方[番组计划](https://bgm.tv)客户端，使用 Rust 和 GPUI Kit 构建。
 
-界面以 [Argus v0.10.1](https://github.com/Ray-lea/Argus/tree/v0.10.1) 为基准，使用 GPUI Kit 1.1.0 和 [GPUI 快照](vendor/AGENTS.md)。
+查看每周放送时间表，记录追番和阅读进度，搜索条目，管理收藏、评分和吐槽。
 
-项目采用 [AGPL-3.0-or-later](LICENSE)。[组件署名](NOTICE)
+[更新日志](changelog/CHANGELOG.md) · [CLI 与 MCP](docs/cli.md) · [隐私说明](PRIVACY.md)
+
+![进度页，使用演示数据和示意封面](screenshots/01-progress.webp)
+
+## 安装与运行
+
+从源码体验演示模式需要 Rust 1.100+，无需登录。
+
+```sh
+cargo run --locked -p bangumi -- --demo
+```
+
+[构建与登录配置](CONTRIBUTING.md) · [维护指南](docs/README.md) · [更多截图](screenshots/)
+
+## 许可与致谢
+
+项目采用 [AGPL-3.0-or-later](LICENSE)。感谢 [Argus](https://github.com/Ray-lea/Argus)、GPUI、GPUI Kit 和 [bangumi-data](https://github.com/bangumi-data/bangumi-data)。
+代码与素材署名见 [NOTICE](NOTICE) 和[第三方声明](THIRD-PARTY-NOTICES.txt)。

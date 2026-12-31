@@ -1,0 +1,176 @@
+{
+  "sections": {
+    "appearance": "Language & Appearance",
+    "network": "Network",
+    "collection": "Collection & progress",
+    "motion": "Animations",
+    "data": "bangumi-data",
+    "cache": "Cache",
+    "debug": "Debug",
+    "ai": "AI Access"
+  },
+  "search": {
+    "placeholder": "Search settings",
+    "noMatch": "No matching settings"
+  },
+  "language": {
+    "title": "Interface language"
+  },
+  "appearance": {
+    "theme": {
+      "label": "Theme",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "navDesc": "The side navigation bar shows icons only by default; click the ☰ at the top left to expand it.",
+    "navSide": "Side",
+    "navTop": "Top",
+    "coverShape": "Cover shape",
+    "coverShapeDesc": "Portrait covers make cards taller and leave room for more lines of text.",
+    "coverSquare": "Square",
+    "coverPortrait": "Portrait",
+    "scaleTitle": "Interface scale",
+    "scaleDesc": "Resize text, icons and controls from 80% to 150%.",
+    "fontSize": "Font size",
+    "fontSizeDesc": "Base font size: 11–20 px. Headings and secondary text scale proportionally.",
+    "familyTitle": "Interface font",
+    "familyDesc": "Used for interface text. The system font supplies any additional characters.",
+    "monoTitle": "Monospaced font",
+    "monoDesc": "Used for the MCP launch command and, in debug builds, HTTP requests and responses.",
+    "fontDefault": "Default ({name})",
+    "fontMissing": "Font “{name}” was not found; the default font is in use.",
+    "fontUnsuitable": "Font “{name}” cannot show interface text; the default font is in use."
+  },
+  "fonts": {
+    "search": "Search fonts",
+    "monoDesc": "Only monospaced fonts are listed so commands and multiline text line up.",
+    "loading": "Reading the installed fonts…",
+    "noMatch": "No matching fonts",
+    "sampleTitle": "Watch progress & collection",
+    "sample": "Track watch progress, organize collections and ratings, and browse subjects and the airing schedule.",
+    "lacksScript": "This font covers part of the interface language. The system font displays the remaining characters.",
+    "proportionalDigits": "This font's digits have unequal widths; readings may shift sideways as they change.",
+    "notMonospaced": "This font uses variable character widths. Columns may not line up.",
+    "apply": "Apply"
+  },
+  "debug": {
+    "statusBar": "Show the bottom status bar",
+    "statusBarDesc": "Show the version, cache size and optional memory usage at the bottom of the window.",
+    "showMemory": "Show memory usage",
+    "showMemoryDesc": "Shows the app's memory footprint in the bottom status bar"
+  },
+  "network": {
+    "proxyTitle": "Network proxy",
+    "proxyDesc": "Choose the proxy for the Bangumi API, images and streaming data.",
+    "proxy": {
+      "none": "None",
+      "system": "System proxy",
+      "custom": "Custom"
+    },
+    "customProxy": "Custom proxy",
+    "customProxyDesc": "The proxy address for network requests, for example http://127.0.0.1:7890"
+  },
+  "collection": {
+    "epsBatch": "Batch-mark episodes when marked watched",
+    "epsBatchDesc": "Marks every main episode as watched (works on the details page only)",
+    "subjectComplete": "Ask for a rating after the last episode",
+    "subjectCompleteDesc": "Opens the rating and comment dialog after the final episode is marked watched",
+    "progressOrder": "Progress order",
+    "progressOrderDesc": "Sort progress cards by air time or when they were last modified"
+  },
+  "motion": {
+    "ui": {
+      "title": "Interface animations",
+      "desc": "Page and dialog transitions, the sliding selection marker, and icon motion. Follows the system Animation effects setting by default."
+    },
+    "background": {
+      "title": "Low power when inactive",
+      "desc": "Limit inactive windows to about 30 fps. Changes take effect after restarting the app. System power saving and thermal limits still apply.",
+      "pendingOff": "Inactive windows are still limited to about 30 fps. Restart the app to lift this limit.",
+      "pendingOn": "Restart the app to apply the 30 fps limit to inactive windows."
+    },
+    "acceleration": {
+      "title": "Hardware acceleration",
+      "desc": "When off, the CPU draws the interface instead of the GPU, and CPU usage rises."
+    },
+    "gpu": {
+      "title": "Rendering GPU",
+      "desc": "Choose which GPU draws the interface when hardware acceleration is on. Follows the system choice by default, and falls back to another available GPU if the selected GPU is unavailable.",
+      "auto": "Automatic",
+      "numbered": "{name} #{index}",
+      "unavailable": "{name} (unavailable)"
+    }
+  },
+  "data": {
+    "useData": "Use bangumi-data",
+    "useDataDesc": "A dataset for air-time estimates and streaming sites",
+    "airSites": "Show streaming sites",
+    "airSitesDesc": "Site buttons in the progress card's context menu and the episode page",
+    "biliApp": "Open bilibili links in the client app",
+    "biliAppDesc": "Keep the web link when a matching season cannot be found.",
+    "airTime": "Estimate precise air times",
+    "airTimeDesc": "Shows hours and minutes on the progress page (estimated with bangumi-data)",
+    "version": "Data version",
+    "versionNone": "No data",
+    "versionUnknown": "Unknown",
+    "versionNoneHint": "No dataset has been downloaded yet. Choose “Check for updates” below.",
+    "updated": "Last updated",
+    "neverUpdated": "Never updated",
+    "autoDownload": "Download updates automatically",
+    "autoDownloadDesc": "Checks for new bangumi-data versions on an interval and downloads them when found",
+    "days": "days",
+    "interval": "Days between update checks",
+    "intervalDesc": "0–90 days; 0 checks on every launch",
+    "checkUpdate": "Check for updates",
+    "forceUpdate": "Force update",
+    "sitesTitle": "Set streaming sites",
+    "sitesDesc": "Choose the streaming sites to enable and their order",
+    "openSites": "Set streaming sites…"
+  },
+  "cache": {
+    "title": "Subject, progress and image cache",
+    "size": "Local cache {size}",
+    "clear": "Clear cache"
+  },
+  "ai": {
+    "enable": "Allow AI clients",
+    "enableDesc": "Local AI clients can read your collections, progress, subjects and schedule through MCP. Writes need separate permission.",
+    "scope": "MCP has no tools to retrieve sign-in tokens, remove collections or change settings.",
+    "write": "Allow write operations",
+    "writeDesc": "Turn this on manually to let MCP change collection status, ratings, comments and watch progress.",
+    "log": "Log calls",
+    "logDesc": "Record the client name, time, operation, tool, access decision, duration, result and error category in logs/mcp.jsonl. Arguments, replies and error messages stay out of the log.",
+    "openLogFolder": "Open log folder",
+    "state": {
+      "on": "On",
+      "off": "Off",
+      "checking": "Checking"
+    },
+    "status": {
+      "title": "Access status",
+      "off": "Off; AI clients cannot connect.",
+      "noLog": "Call logging is off. Recent MCP activity is unavailable.",
+      "none": "No MCP activity recorded yet.",
+      "last": "Last access by {client} · {time} · {outcome}",
+      "unknownClient": "Unknown client",
+      "allowed": "Allowed",
+      "denied": "Denied",
+      "failed": "Allowed, execution failed"
+    },
+    "prompt": {
+      "title": "Let the AI client set it up",
+      "desc": "Copy this instruction and send it to an AI client that can run commands or edit files; the client adds Bangumi to its own MCP configuration.",
+      "copy": "Copy instruction",
+      "what": "instruction",
+      "text": "Add Bangumi as a local MCP server (name bangumi, transport stdio, command `{program}`, arguments `{args}`) to this AI client's MCP configuration and explain how to reload it."
+    },
+    "client": {
+      "title": "Client setup",
+      "desc": "Add this command to the AI client's MCP settings (stdio). The client starts it on every connection.",
+      "copyConfig": "Copy configuration",
+      "copyCommand": "Copy command",
+      "config": "MCP configuration",
+      "command": "command"
+    }
+  }
+}

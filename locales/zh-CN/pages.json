@@ -1,0 +1,180 @@
+{
+  "name": {
+    "progress": "进度",
+    "collection": "收藏",
+    "calendar": "时间表",
+    "search": "搜索",
+    "episode": "章节",
+    "detail": "详情",
+    "settings": "设置",
+    "about": "关于",
+    "user": "用户",
+    "login": "登录"
+  },
+  "progress": {
+    "collectTip": "收藏",
+    "barTip": "{watched} / {total}",
+    "barTipBook": "章 {watched} / {total}",
+    "empty": "暂无收视进度",
+    "loading": "正在读取收视进度…",
+    "needLogin": "登录后可查看收视进度",
+    "noSites": "无放送站点",
+    "order": {
+      "label": "排序",
+      "airTime": "放送时间",
+      "modified": "修改时间"
+    },
+    "filter": {
+      "all": "全部",
+      "book": "书籍",
+      "anime": "动画",
+      "real": "三次元"
+    },
+    "summary": {
+      "noEps": "无章节",
+      "notAired": "尚未放送",
+      "airedN": "更新到{count}话",
+      "allN": "全{count}话",
+      "notWatched": "尚未观看",
+      "watchedN": "看到{count}话",
+      "pair": "{watch} / {air}"
+    },
+    "update": "更新",
+    "watchedDone": "已看完"
+  },
+  "collection": {
+    "groupTitle": "{status}（{count}）",
+    "loading": "正在读取收藏…",
+    "empty": "该分类下暂无收藏",
+    "failed": "收藏加载失败，请刷新重试",
+    "needLogin": "登录后可查看收藏"
+  },
+  "calendar": {
+    "order": {
+      "label": "分组与排序",
+      "group": "分组",
+      "sort": "排序",
+      "weekday": "星期",
+      "collection": "收藏状态",
+      "score": "评分",
+      "rank": "排名",
+      "watching": "在看人数"
+    },
+    "ranked": "有排名",
+    "unranked": "无排名",
+    "uncollected": "未收藏",
+    "unknownStatus": "收藏状态未知",
+    "watching": "{count}人在看",
+    "loading": "正在读取时间表…",
+    "empty": "暂无时间表数据"
+  },
+  "search": {
+    "resultCount": "结果数（{count}）",
+    "empty": "暂无搜索结果",
+    "finished": "没有更多了",
+    "failed": "加载失败，滚动到列表底部可重试",
+    "placeholder": "关键字 | 条目 ID"
+  },
+  "episode": {
+    "loading": "正在读取条目…",
+    "empty": "暂无条目",
+    "unavailable": "条目不存在或当前账号无权查看",
+    "failed": "条目加载失败，请刷新重试",
+    "noEps": "无章节",
+    "markUpToHere": "看到这里",
+    "sites": "放送站点",
+    "startDate": "开播时间：{value}",
+    "saleDate": "发售日：{value}",
+    "releaseDate": "发售日期：{value}",
+    "publishDate": "发行日期：{value}",
+    "updateDay": "更新时间：{value}",
+    "readingProgress": "阅读进度",
+    "rowLabel": {
+      "startDate": "开播时间",
+      "saleDate": "发售日",
+      "releaseDate": "发售日期",
+      "publishDate": "发行日期",
+      "updateDay": "更新时间"
+    },
+    "collectAction": "收藏",
+    "openWeb": "访问网页",
+    "shareButton": "分享",
+    "interest": "{wish}想看/{collect}看过/{doing}在看/{onHold}搁置/{dropped}抛弃",
+    "info": {
+      "nameCn": "中文标题：{value}",
+      "airDate": "首播：{value}",
+      "duration": "时长：{value}"
+    },
+    "discussion": "讨论（+{count}）",
+    "share": {
+      "copyLink": "复制条目链接",
+      "copySubjectId": "复制条目 ID",
+      "openOther": "其它分享方式"
+    }
+  },
+  "detail": {
+    "nameLabel": "原名：",
+    "info": "条目信息",
+    "summary": "简介",
+    "characters": "角色资料",
+    "staff": "演职资料",
+    "blogs": "评论",
+    "topics": "讨论版",
+    "lastReply": "最后回复：{time}",
+    "row": {
+      "nameCn": "中文名：{value}",
+      "type": "作品分类：{value}",
+      "airStart": "放送开始：{value}",
+      "airWeekday": "放送星期：{value}",
+      "eps": "话数：{value}",
+      "saleDate": "发售日：{value}",
+      "releaseDate": "发售日期：{value}",
+      "issueDate": "发行日期：{value}"
+    },
+    "rowLabel": {
+      "nameCn": "中文名",
+      "type": "作品分类",
+      "airStart": "放送开始",
+      "airWeekday": "放送星期",
+      "eps": "话数",
+      "saleDate": "发售日",
+      "releaseDate": "发售日期",
+      "issueDate": "发行日期"
+    }
+  },
+  "user": {
+    "notLoggedIn": "未登录",
+    "name": "用户名：{value}"
+  },
+  "about": {
+    "versionLine": "版本：Bangumi（非官方）v{version}",
+    "edition": "{version} · 重制版",
+    "tagline": "快速、简洁的 Bangumi.tv 桌面客户端。",
+    "credit": "用 Rust 与 GPUI 构建，设计灵感来自 Argus。",
+    "artworkCredit": "应用图标及应用内插图由 {artist} 授权使用。",
+    "copyrightBangumi": "© 2008-2026 Bangumi (a.k.a.Chobits), some rights reserved",
+    "copyrightAuthor": "© 2026 {author}",
+    "whatsNew": "更新内容",
+    "support": "项目与支持",
+    "licenseDesc": "采用 AGPL-3.0-or-later 许可，不提供担保。第三方声明见随附的 NOTICE。",
+    "links": {
+      "repoTitle": "开源地址",
+      "repoDesc": "源码、Issue 与讨论均在 GitHub 仓库",
+      "repoAction": "前往仓库",
+      "dataTitle": "数据来源",
+      "dataDesc": "每日放送与播放站点来自社区数据集 bangumi-data",
+      "dataAction": "前往项目",
+      "licenseTitle": "许可证",
+      "licenseAction": "查看许可证"
+    },
+    "community": {
+      "website": "官方网站",
+      "repository": "GitHub 仓库",
+      "issues": "问题反馈",
+      "releases": "发行版"
+    }
+  },
+  "login": {
+    "tagline": "登录后同步收视进度、收藏与评分"
+  }
+}
