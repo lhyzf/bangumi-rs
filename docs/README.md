@@ -8,6 +8,7 @@
 | 理解功能和限制，复现边界场景 | [功能基线](alignment.md) |
 | 查找控件、动画与窗口逻辑，升级 GPUI | [组件与依赖](components.md) |
 | 检查设置、缓存、日志和跨进程同步 | [本地数据](data-layout.md) |
+| 发布 GitHub 版本、下载商店包 | [发布手册](release.md) · [Windows 渠道](windows.md) |
 
 ## 从一次操作找代码
 

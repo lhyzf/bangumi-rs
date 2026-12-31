@@ -6,8 +6,10 @@
 
 | 渠道 | 配置根 | 本地数据根 |
 | --- | --- | --- |
-| Windows | `%APPDATA%\ltd.z19.bangumi-rs` | `%LOCALAPPDATA%\ltd.z19.bangumi-rs` |
+| Windows ZIP 与 MSIX | `%APPDATA%\ltd.z19.bangumi-rs` | `%LOCALAPPDATA%\ltd.z19.bangumi-rs` |
 | macOS | `~/Library/Application Support/ltd.z19.bangumi-rs` | 同配置根 |
+
+在 Windows 上，注销或清除缓存对 [ZIP 和 MSIX](windows.md) 都生效。卸载 MSIX 后共享数据仍会保留。
 
 ## 数据文件
 

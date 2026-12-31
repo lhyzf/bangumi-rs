@@ -700,7 +700,7 @@ dependencies = [
 
 [[package]]
 name = "bangumi"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "bangumi-app",
  "bangumi-cli",
@@ -718,7 +718,7 @@ dependencies = [
 
 [[package]]
 name = "bangumi-app"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "bangumi-core",
  "bangumi-view-logic",
@@ -739,7 +739,7 @@ dependencies = [
 
 [[package]]
 name = "bangumi-cli"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "bangumi-app",
  "bangumi-core",
@@ -751,7 +751,7 @@ dependencies = [
 
 [[package]]
 name = "bangumi-core"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -759,7 +759,7 @@ dependencies = [
 
 [[package]]
 name = "bangumi-view-logic"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "bangumi-core",
  "chrono",

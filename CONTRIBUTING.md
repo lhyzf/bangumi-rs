@@ -25,6 +25,7 @@ cargo run --locked -p bangumi-cli -- --demo progress
 | 局部 Rust 逻辑 | `cargo fmt --all -- --check` 和受影响 crate 的 `cargo test --locked -p <crate>` |
 | 静态界面和排版 | 开发构建用 `--demo --page <页>`，按需加 `--subject N` 或 `--modal edit`、`--modal sites`。附应用窗口截图，覆盖窄窗与边界数据 |
 | 动画、绘制、帧调度、缓存或采样 | 核对交互前后帧。固定构建、窗口尺寸、数据和操作次数，分别记录空闲与交互的帧时间或 CPU，注明平台 |
+| 工作流和打包 | 核对语法、触发条件、权限及对应平台的打包演练，同步工作流说明 |
 | 跨层接口、数据格式、依赖、构建链或发布候选 | 执行下方完整检查，再核对平台矩阵 |
 
 ```sh
@@ -38,14 +39,15 @@ cargo doc --workspace --no-deps --locked
 python scripts/notices.py --check
 ```
 
-真实 API 探针默认跳过，需要联网时单独运行
+[Check](.github/workflows/check.yml) 在 PR 和手动触发时验证 Windows x64、Windows ARM64 与 macOS，
+同时检查打包流程。普通推送不触发。真实 API 探针默认跳过，需要联网时单独运行
 `cargo test --locked -p bangumi-app --test real_api_probe -- --ignored`。Windows 专属代码以原生构建为准。
 
 ## 本地登录配置
 
-演示和游客浏览无需开发者账号。网页登录和刷新授权需要在
+演示、游客浏览和 Check 工作流无需开发者账号。网页登录和刷新授权需要在
 [Bangumi 开发者平台](https://bgm.tv/dev/app) 登记应用。各渠道共用
-`bangumi-rs://authorize`。
+`bangumi-rs://authorize`，见[渠道配置](docs/windows.md)。
 在可信终端临时设置环境变量再构建，Cargo 会跟踪两个编译期变量的变化。
 不要提交凭据、上传构建缓存或在 PR 任务中注入真实值。项目不会自动读取 `.env`。
 

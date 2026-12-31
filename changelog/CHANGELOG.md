@@ -2,7 +2,7 @@
 
 ## 未发布
 
-首个版本面向 Windows x64、Windows ARM64 和 macOS Apple Silicon。
+首个版本 1.0.0 面向 Windows x64、Windows ARM64 和 macOS Apple Silicon。
 
 - **追番与阅读**　按作品类型筛选进度，按放送时间或修改时间排序。可标记下一话、批量标记「看到此处」，或记录书籍的章节和卷数。
 - **时间表与放送站点**　按星期或收藏状态分组，按评分、在看人数或排名浏览。可用 bangumi-data 估算放送时间，自定义站点顺序并打开播放链接。

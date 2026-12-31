@@ -1,0 +1,41 @@
+name: 缺陷反馈
+description: 报告一个可复现的问题
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！请在提交日志或截图前隐去令牌、账户名和本机路径。
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      description: 关于页或窗口状态栏显示的版本号，或 commit 哈希
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: 操作系统
+      options: ["Windows x64", "Windows ARM64", "macOS（Apple Silicon）", "macOS（Intel）", "其他"]
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: 复现步骤
+      description: 从什么状态开始、做了什么、期望与实际结果
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志/截图（已脱敏）
+      description: 可用 `--demo` 数据复现的请注明；崩溃请附 panic 信息
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 确认
+      options:
+        - label: 已搜索过现有 Issue，没有重复
+        - label: 日志与截图已脱敏（无令牌/账户/本机路径）

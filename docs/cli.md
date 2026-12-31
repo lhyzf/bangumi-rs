@@ -3,7 +3,7 @@
 | 渠道 | CLI | MCP（stdio） |
 | --- | --- | --- |
 | Windows ZIP | `bangumi-cli.exe` | `bangumi-cli.exe mcp` |
-| Windows 商店版 | 无 | `bangumi.exe --mcp` |
+| [Windows 商店版](windows.md) | 无 | `bangumi.exe --mcp` |
 | macOS | `bangumi --cli` | `bangumi --mcp` |
 
 下文将 CLI 入口简写为 `bangumi-cli`。macOS 上的第一个参数必须是 `--cli`，如 `/Applications/Bangumi.app/Contents/MacOS/bangumi --cli --demo progress`。

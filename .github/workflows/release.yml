@@ -1,0 +1,130 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Validate version and repository
+        run: |
+          python3 scripts/check_repo.py
+          python3 - <<'PY'
+          import os, sys
+          sys.path.insert(0, "scripts")
+          from packaging_common import version
+          expected = "v" + version()
+          if os.environ["GITHUB_EVENT_NAME"] == "push" and os.environ["GITHUB_REF"] != "refs/tags/" + expected:
+              sys.exit(f"Expected tag {expected}")
+          print(expected)
+          PY
+
+  desktop:
+    needs: validate
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, windows-11-arm, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          toolchain: ${{ matrix.os == 'windows-11-arm' && 'stable-aarch64-pc-windows-msvc' || 'stable' }}
+      - run: ${{ runner.os == 'Windows' && 'python' || 'python3' }} scripts/notices.py --check
+      - name: Build direct distribution
+        env:
+          BANGUMI_CLIENT_ID: ${{ secrets.BANGUMI_CLIENT_ID }}
+          BANGUMI_CLIENT_SECRET: ${{ secrets.BANGUMI_CLIENT_SECRET }}
+        run: cargo build --locked --release -p bangumi ${{ runner.os == 'Windows' && '-p bangumi-cli' || '' }}
+      - if: runner.os == 'Windows'
+        run: python scripts/windows.py zip --arch ${{ matrix.os == 'windows-11-arm' && 'arm64' || 'x64' }}
+      - if: runner.os == 'macOS'
+        run: python3 scripts/macos.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: public-${{ matrix.os }}
+          path: dist/assets/*
+          if-no-files-found: error
+          compression-level: 0
+
+  store:
+    needs: validate
+    if: vars.STORE_IDENTITY != ''
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, windows-11-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          toolchain: ${{ matrix.os == 'windows-11-arm' && 'stable-aarch64-pc-windows-msvc' || 'stable' }}
+      - run: python scripts/notices.py --check
+      - name: Build Store channel
+        env:
+          BANGUMI_CLIENT_ID: ${{ secrets.BANGUMI_CLIENT_ID }}
+          BANGUMI_CLIENT_SECRET: ${{ secrets.BANGUMI_CLIENT_SECRET }}
+        run: cargo build --locked --release -p bangumi --features microsoft-store
+      - name: Pack MSIX
+        env:
+          STORE_IDENTITY: ${{ vars.STORE_IDENTITY }}
+          STORE_PUBLISHER: ${{ vars.STORE_PUBLISHER }}
+          STORE_DISPLAY: ${{ vars.STORE_DISPLAY }}
+          STORE_PUBLISHER_DISPLAY: ${{ vars.STORE_PUBLISHER_DISPLAY }}
+        run: python scripts/windows.py store --arch ${{ matrix.os == 'windows-11-arm' && 'arm64' || 'x64' }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: store-msix-${{ matrix.os == 'windows-11-arm' && 'arm64' || 'x64' }}
+          path: dist/store/*.msix
+          if-no-files-found: error
+          compression-level: 0
+
+  publish:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: desktop
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: public-*
+          path: assets
+          merge-multiple: true
+      - name: Publish ZIP, DMG and SHA-256 checksums
+        working-directory: assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -eu
+          win="Bangumi_${TAG#v}_windows-x86_64.zip"
+          arm="Bangumi_${TAG#v}_windows-arm64.zip"
+          mac="Bangumi_${TAG#v}_macos-aarch64.dmg"
+          sha256sum "$win" "$arm" "$mac" > SHA256SUMS
+          gh release create "$TAG" "$win" "$arm" "$mac" SHA256SUMS --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --title "$TAG" --generate-notes \
+            --notes "Windows ZIP 未签名。macOS DMG 仅供 Apple Silicon，应用未经 Apple 公证。源代码与构建说明见本标签下的 README 和 docs/release.md。"

@@ -1,0 +1,66 @@
+name: Check
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: -Dwarnings
+
+jobs:
+  check:
+    name: Build and test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest, windows-11-arm]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          toolchain: ${{ matrix.os == 'windows-11-arm' && 'stable-aarch64-pc-windows-msvc' || 'stable' }}
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Format
+        run: cargo fmt --all -- --check
+      - name: Repository boundaries, documentation and locale keys
+        run: ${{ runner.os == 'Windows' && 'python' || 'python3' }} scripts/check_repo.py
+      - name: Clippy (workspace + tests, zero warnings)
+        run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
+      - name: Test (offline, demo fixtures)
+        run: cargo test --workspace --locked
+      - name: Check Windows packaging
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          cargo build --locked -p bangumi -p bangumi-cli
+          $arch = "${{ matrix.os == 'windows-11-arm' && 'arm64' || 'x64' }}"
+          python scripts/windows.py zip --arch $arch --smoke
+          cargo test --locked -p bangumi --features microsoft-store --test reduce
+          cargo build --locked -p bangumi --features microsoft-store
+          python scripts/windows.py store --arch $arch --smoke
+      - name: Check macOS application and DMG
+        if: runner.os == 'macOS'
+        run: |
+          cargo build --locked -p bangumi
+          python3 scripts/macos.py --smoke
+      - name: Docs build without warnings
+        run: cargo doc --workspace --no-deps --locked
+        env:
+          RUSTDOCFLAGS: -D warnings
+      - name: Third-party notices are up to date
+        run: ${{ runner.os == 'Windows' && 'python' || 'python3' }} scripts/notices.py --check

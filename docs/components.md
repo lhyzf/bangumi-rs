@@ -10,7 +10,7 @@
 | `nav_history.rs`、`scroll_slots.rs` | [滚动位置](alignment.md#导航与滚动位置)按常驻页或临时页的历史记录保存。顶部导航把用户和关于放入「更多」时，仍按常驻页处理。 |
 | `frontend/shell/nav.rs`、`nav_layout.rs` | 侧栏沿用 Argus 的 `side_nav.rs`，拖动时跟随指针，向内小于 60 px 收起，向外达到 68 px 展开。松手后用 167 ms 过渡到目标宽度。切换导航位置时也沿用这条曲线，顶部模式的目标宽度为 0，最后 48 px 将图标栏整体滑出。减少动效时直接就位。展开按钮固定。高度不足时用分隔线合并上下菜单，选中标记随菜单滚动。侧栏保留 GPUI 的滚轮、触控板滚动和选中项自动定位，隐藏滚动条且不预留宽度，使图标栏的高亮保持居中。 |
 | `assets/artwork.rs`、`frontend/pages/mod.rs`、`widgets/surfaces.rs` | 内嵌五张[插图](../resources)。欢迎和授权过期使用 `welcome`、`err_401`。进度、收藏、时间表空列表的 `empty` 与登录页共用等比缩放规则，最高 490 px。可用宽度随侧栏变化，高度优先留给下方提示。封面和头像缺图或加载失败时分别使用 `err_404` 和 `akkarin`。远程图和占位图共享一个 GPUI 图片源，避免透过透明区域看到占位图。 |
-| `assets/logos.rs`、`widgets/surfaces.rs` | 标题栏、关于页和 Windows 可执行文件共用[透明图标](../resources/icons)。按实际像素从 16、24、32、48、256 中选择能覆盖目标的最小原图。 |
+| `assets/logos.rs`、`widgets/surfaces.rs` | 标题栏、关于页和 Windows 可执行文件共用[透明图标](../resources/icons)。按实际像素从 16、24、32、48、256 中选择能覆盖目标的最小原图。MSIX 和 macOS 的图标来源见[渠道说明](windows.md#应用图标)和[发布手册](release.md)。 |
 | `bangumi-app/src/image_cache.rs` | `image` 关闭默认功能。JPEG 用于 Bangumi 封面，PNG、GIF、WebP、ICO、BMP 与 GPUI 的 Windows 依赖共用。macOS 平台依赖还会启用 TIFF、PNM 等编解码器。用 `cargo tree --locked -i image -e features --target <目标>` 核对最终集合。 |
 | `widgets/buttons.rs`、`inputs.rs`、`forms.rs` | 按钮层级、字体与输入状态统一，长文本需要在窄窗复测。占位符仅为示例时，沿用 Argus 的 `labelled_text_field`，将本地化字段名提供给读屏软件。 |
 | `widgets/surfaces.rs` | 通知沿用 Argus 的尺寸与进出动效。按 GPUI 的首行行高居中图标，再将图标与正文整体对齐关闭按钮，避免小字号的单行消息偏上。 |

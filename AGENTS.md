@@ -10,6 +10,7 @@ bangumi-rs 是基于 Rust 和 GPUI Kit 的番组计划桌面客户端。先看 [
 | [src-gpui](src-gpui/AGENTS.md) | 原生窗口、组件、交互与动画 |
 | [vendor](vendor/AGENTS.md) | 上游快照同步 |
 | [changelog](changelog/AGENTS.md) | 用户可见的更新记录 |
+| [.github](.github/AGENTS.md) | CI 和分发 |
 
 ## 工作区与隐私
 
