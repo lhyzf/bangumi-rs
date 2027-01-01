@@ -5,6 +5,7 @@
 | 维护入口 | 关键约束 |
 | --- | --- |
 | `resources/theme.json`、`theme/`、`widgets/icons.rs` | 颜色、动效、字号和图标语义集中维护。根视图、Kit 组件与文本测量共享界面字体，MCP 命令、网络请求与响应使用等宽字体。切换字体或语言后刷新全部窗口。缺字按语言回退，设置卡片显示当前字体的覆盖提示。 |
+| `app/content_zoom/`、`frontend/shell/caption.rs` | 沿用 Argus v0.10.1 的 `appearance::apply_scale`。Windows 使用上游的 `set_content_zoom`。GPUI 0.3 的 macOS 后端沿用空实现，宿主按窗口叠加显示倍率，反向换算视口、指针和触控板像素增量。AppKit 用原生点定位输入法候选框和窗口按钮，窗口恢复尺寸也保留原生单位。上游覆盖这些路径后可移除适配层，回归见 `src-gpui/tests/content_zoom.rs`。 |
 | `frontend/shell/`、`nav_layout.rs` | 页面工具栏沿用 Argus `layout.rs` 的分级测量。两种导航都先将页面选项收纳到「更多」顶部，顶部标签再按需横向滚动。调试按钮按徽章布局窄化为图标，F12 键帽参考 `settings/shortcuts.rs`。 |
 | `widgets/icon_motion.rs`、`frontend/shell/page_bar.rs` | 悬停时刷新图标在 620 ms 内旋转一周，更多图标在 320 ms 内放大至 1.14 倍后复位。侧栏折叠按钮的图标保持静止。时序、幅度与 Argus `icon_motion.rs` 一致，减少动效时跳过。 |
 | `nav_history.rs`、`scroll_slots.rs` | [滚动位置](alignment.md#导航与滚动位置)按常驻页或临时页的历史记录保存。顶部导航把用户和关于放入「更多」时，仍按常驻页处理。 |

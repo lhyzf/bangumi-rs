@@ -296,6 +296,15 @@ mod shift;
 mod toasts;
 impl View {
     pub fn new(mut app: App, window: &mut Window, cx: &mut Context<Self>) -> Self {
+        // Restore the macOS viewport before the first layout, even when
+        // the saved setting predates the platform's zoom support.
+        #[cfg(target_os = "macos")]
+        let last_ui_scale = {
+            window.set_content_zoom(app.settings.ui_scale as f32 / 100., cx);
+            Some(app.settings.ui_scale)
+        };
+        #[cfg(not(target_os = "macos"))]
+        let last_ui_scale = None;
         // A restored window can differ from the default size on its first frame.
         let viewport = window.viewport_size();
         app.window_size = (viewport.width.as_f32(), viewport.height.as_f32());
@@ -455,7 +464,7 @@ impl View {
             last_font_size: None,
             last_families: None,
             last_language: None,
-            last_ui_scale: None,
+            last_ui_scale,
             title_drag_armed: false,
             nav_drag: None,
             nav_morph: gpui_kit::base::motion::TransitionState::default(),
@@ -1161,6 +1170,39 @@ fn pop_keys(state: &App) -> Vec<PopKey> {
 
 impl Render for View {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let content = self.render_content(window, cx);
+        // As in Argus appearance::apply_scale, let the old layout finish
+        // before notifying bounds observers. The next frame uses the new
+        // scale for the entire tree, including native chrome and text input.
+        let scale = self.app.settings.ui_scale.clamp(
+            bangumi_view_logic::prefs::UI_SCALE_MIN,
+            bangumi_view_logic::prefs::UI_SCALE_MAX,
+        );
+        if self.last_ui_scale != Some(scale) {
+            self.last_ui_scale = Some(scale);
+            window.defer(cx, move |window, cx| {
+                let zoom = scale as f32 / 100.;
+                window.set_content_zoom(zoom, cx);
+                #[cfg(target_os = "macos")]
+                {
+                    window.set_traffic_light_position(crate::app::traffic_light_position(zoom));
+                    window.invalidate_character_coordinates();
+                }
+            });
+        }
+        content
+    }
+}
+
+impl View {
+    #[cfg(target_os = "macos")]
+    fn content_zoom(&self) -> f32 {
+        self.last_ui_scale
+            .unwrap_or(bangumi_view_logic::prefs::UI_SCALE_DEFAULT) as f32
+            / 100.
+    }
+
+    fn render_content(&mut self, window: &mut Window, cx: &mut Context<Self>) -> AnyElement {
         crate::widgets::begin_frame_ids();
         // Keep the window's key focus alive: with nothing
         // focused, keys and actions stop at the synthetic dispatch root and
@@ -1181,22 +1223,6 @@ impl Render for View {
             window.focus(&self.root_focus, cx);
         }
         let p = self.palette();
-        // The interface scale zooms the window's content (Argus
-        // `appearance::apply_scale` → `window.set_content_zoom`; a no-op on
-        // platforms without the route, like Argus). Argus applies a changed
-        // value deferred so the current update finishes first
-        // (`pages.rs:640-649`); the dispatch bridge carries no `Window`, so
-        // the same defer lands here, once per change.
-        let zoom = self.app.settings.ui_scale.clamp(
-            bangumi_view_logic::prefs::UI_SCALE_MIN,
-            bangumi_view_logic::prefs::UI_SCALE_MAX,
-        );
-        if self.last_ui_scale != Some(zoom) {
-            self.last_ui_scale = Some(zoom);
-            window.defer(cx, move |window, cx| {
-                window.set_content_zoom(zoom as f32 / 100., cx);
-            });
-        }
 
         // Use content coordinates for both markers and popup bounds.
         let viewport = window.viewport_size();
@@ -1461,6 +1487,8 @@ impl Render for View {
             root
         };
 
+        #[cfg(target_os = "macos")]
+        let root = root.children(crate::app::content_zoom::text_input(self.content_zoom()));
         // Dialog notifications are deferred until their footer has been measured.
         root.children(self.modal_layer(window, cx))
             .into_any_element()

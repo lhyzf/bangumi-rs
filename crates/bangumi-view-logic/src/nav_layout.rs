@@ -311,6 +311,20 @@ pub fn tab_reveal_needed(
     left < viewport_left || left > last_left
 }
 
+/// AppKit keeps its 14 pt buttons at native size. Reserve Kit's 80 pt slot
+/// in content coordinates and center the buttons in the scaled title row.
+pub fn mac_caption(row_height: f32, zoom: f32) -> MacCaption {
+    MacCaption {
+        left_padding: 80. / zoom,
+        traffic_light_origin: (20., (row_height * zoom - 14.) / 2.),
+    }
+}
+
+pub struct MacCaption {
+    pub left_padding: f32,
+    pub traffic_light_origin: (f32, f32),
+}
+
 /// The caption title's one-line width (the brand text of the title row,
 /// `frontend/shell/caption.rs`): the content width less the row's fixed
 /// chrome — the traffic-lights slot at the left, the caption buttons
@@ -596,6 +610,16 @@ mod tests {
         // strip reflects it across the viewport.
         assert!(!tab_reveal_needed((0., 200.), (140., 44.), -40., false));
         assert!(tab_reveal_needed((0., 200.), (140., 44.), -40., true));
+    }
+
+    #[test]
+    fn mac_buttons_keep_their_native_slot_as_the_title_row_scales() {
+        assert_eq!(mac_caption(48., 1.).traffic_light_origin, (20., 17.));
+        for zoom in [0.8, 1., 1.01, 1.25, 1.5] {
+            let caption = mac_caption(48., zoom);
+            assert!((caption.left_padding * zoom - 80.).abs() < 0.001);
+            assert_eq!(caption.traffic_light_origin.1 + 7., 24. * zoom);
+        }
     }
 
     #[test]

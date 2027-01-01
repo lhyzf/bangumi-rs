@@ -6,6 +6,16 @@ use gpui_kit::*;
 use gpui_kit::{Bounds, WindowBounds, point, px, size};
 use std::time::Duration;
 
+#[cfg(target_os = "macos")]
+pub(crate) mod content_zoom;
+
+#[cfg(target_os = "macos")]
+pub(crate) fn traffic_light_position(zoom: f32) -> Point<Pixels> {
+    let height = crate::theme::dimension("toolbarHeight").as_f32();
+    let (x, y) = bangumi_view_logic::nav_layout::mac_caption(height, zoom).traffic_light_origin;
+    point(px(x), px(y))
+}
+
 /// GPUI captures the interval at creation. Use the same startup choice for
 /// every window, including tool windows opened after editing preferences.
 #[derive(Clone, Copy)]
@@ -385,7 +395,11 @@ pub fn run(
         &app_state.settings.proxy_url,
         image_cache,
     );
-    let application = gpui_kit::application()
+    #[cfg(target_os = "macos")]
+    let application = content_zoom::application();
+    #[cfg(not(target_os = "macos"))]
+    let application = gpui_kit::application();
+    let application = application
         .with_assets(crate::assets::Assets)
         .with_http_client(http)
         // Closing the window quits the whole app (the Windows behaviour;
@@ -436,8 +450,12 @@ pub fn run(
             titlebar: Some(TitlebarOptions {
                 title: None,
                 appears_transparent: true,
-                // Centre the 14 px traffic lights in the 48 px title row.
-                traffic_light_position: Some(point(px(20.), px(17.))),
+                #[cfg(target_os = "macos")]
+                traffic_light_position: Some(traffic_light_position(
+                    app_state.settings.ui_scale as f32 / 100.,
+                )),
+                #[cfg(not(target_os = "macos"))]
+                traffic_light_position: None,
             }),
             app_owns_titlebar_drag: true,
             // Set the backdrop before the first frame, as in Argus frontend.rs. Use an

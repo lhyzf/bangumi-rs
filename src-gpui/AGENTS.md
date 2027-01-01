@@ -13,6 +13,8 @@
   仅跨层装配入口放宽至 `pub(in crate::frontend)`。
 - 图标语义集中在 `widgets/icons.rs`，按枚举键控的 `icon_motion` 除外。几何常量靠近组件，
   可独立测量的布局、菜单键盘逻辑与运动曲线放在 `bangumi-view-logic`。
+- GPUI 0.3 的 macOS 后端未实现 `set_content_zoom`，由 `app/content_zoom/` 在窗口边界换算坐标。
+  页面使用 GPUI 的内容坐标。上游支持后核对跨屏、指针、输入法和窗口恢复，再移除适配。
 
 ## 动效和弹层
 

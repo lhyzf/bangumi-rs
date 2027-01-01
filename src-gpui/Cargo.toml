@@ -24,9 +24,11 @@ serde_json.workspace = true
 ureq = "2"
 futures = "0.3"
 
-# Keep NSWindow.level access on the same objc2 version as gpui-fast-macos.
+# The zoom adapter forwards GPUI's native handles and accessibility tree.
 [target.'cfg(target_os = "macos")'.dependencies]
+accesskit = "0.24"
 objc2 = "0.6"
+raw-window-handle = "0.6"
 
 # DirectWrite: the Windows font enumeration Argus reads (English name, the
 # interface language's name, glyph coverage and usability). The WinRT share
@@ -44,7 +46,9 @@ windows = { version = "0.62", features = [
 
 # UI integration tests run real GPUI windows headless (`tests/copy_key.rs`).
 [dev-dependencies]
+accesskit = "0.24"
 gpui-kit = { version = "=1.1.0", features = ["test-support"] }
+raw-window-handle = "0.6"
 
 [build-dependencies]
 embed-resource = "3"

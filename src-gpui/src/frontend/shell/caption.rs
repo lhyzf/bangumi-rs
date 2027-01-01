@@ -9,12 +9,6 @@ use gpui_kit::component::ActiveTheme as _;
 #[cfg(target_os = "windows")]
 use gpui_kit::component::Icon;
 
-/// macOS's traffic lights are the system's own; the brand starts after their
-/// 80 px slot (gpui-component `TITLE_BAR_LEFT_PADDING`, title_bar.rs:24-27).
-#[cfg(target_os = "macos")]
-const TITLE_BAR_LEFT_PADDING: f32 = 80.;
-#[cfg(not(target_os = "macos"))]
-const TITLE_BAR_LEFT_PADDING: f32 = 12.;
 /// Windows uses 46 × 32 caption buttons, matching Argus caption.rs.
 /// macOS uses a 32 × 32 pin alongside the native traffic lights.
 #[cfg(target_os = "windows")]
@@ -89,6 +83,11 @@ impl View {
     pub(super) fn title_row(&mut self, window: &mut Window, cx: &mut Context<Self>) -> AnyElement {
         let p = self.palette();
         let height = theme::dimension("toolbarHeight");
+        #[cfg(target_os = "macos")]
+        let left_padding =
+            nav_layout::mac_caption(height.as_f32(), self.content_zoom()).left_padding;
+        #[cfg(not(target_os = "macos"))]
+        let left_padding = 12.;
         // The title text keeps one line and ellipsizes when the row runs
         // out of room (the window title truncates — it never wraps or
         // pushes the row apart), with the full text in a hover hint only
@@ -98,7 +97,7 @@ impl View {
         // own chrome (`nav_layout::caption_title_width`).
         let title_w = nav_layout::caption_title_width(
             self.app.window_size.0,
-            TITLE_BAR_LEFT_PADDING,
+            left_padding,
             caption_buttons_width(),
             BRAND_CHROME,
         );
@@ -136,7 +135,7 @@ impl View {
             .flex()
             .flex_row()
             .bg(p.background)
-            .pl(px(TITLE_BAR_LEFT_PADDING))
+            .pl(px(left_padding))
             .child(
                 div()
                     .h_full()

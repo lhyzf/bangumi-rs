@@ -702,6 +702,7 @@ dependencies = [
 name = "bangumi"
 version = "1.0.0"
 dependencies = [
+ "accesskit 0.24.1",
  "bangumi-app",
  "bangumi-cli",
  "bangumi-core",
@@ -710,6 +711,7 @@ dependencies = [
  "futures",
  "gpui-kit",
  "objc2 0.6.5",
+ "raw-window-handle",
  "serde",
  "serde_json",
  "ureq",
