@@ -1,6 +1,6 @@
 # 更新日志
 
-## 未发布
+## 1.0.0 — 2027-01-01
 
 首个版本 1.0.0 面向 Windows x64、Windows ARM64 和 macOS Apple Silicon。
 
