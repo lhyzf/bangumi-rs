@@ -36,8 +36,12 @@ cargo build --workspace --tests --locked
 cargo test --workspace --locked
 cargo build --locked -p bangumi -p bangumi-cli
 cargo doc --workspace --no-deps --locked
+python scripts/test_notices.py
 python scripts/notices.py --check
 ```
+
+发布依赖变动后，运行 `python scripts/notices.py` 重新生成第三方声明，核对差异并随依赖变更提交。
+脚本合并三个发布目标的运行依赖和构建依赖，各平台校验同一份文件。
 
 [Check](.github/workflows/check.yml) 在 PR 和手动触发时验证 Windows x64、Windows ARM64 与 macOS，
 同时检查打包流程。普通推送不触发。真实 API 探针默认跳过，需要联网时单独运行

@@ -1919,32 +1919,34 @@ mod tests {
         assert_eq!(calls.load(Ordering::SeqCst), 4);
     }
 
-    /// The dataset parse is memoized until the file moves (the air-sites
-    /// first-frame paint relies on the warm memo).
+    /// Reuse the parsed dataset on repeat reads and reload it on a new mtime.
     #[test]
     fn the_dataset_parse_is_memoized_until_the_file_changes() {
+        use std::io::Write;
+        use std::time::{Duration, UNIX_EPOCH};
+
         let store = store();
         let dir = store.dir().join("bangumi-data");
         std::fs::create_dir_all(&dir).unwrap();
-        let write = |items: &str| {
-            std::fs::write(
-                dir.join("data.json"),
-                format!(r#"{{"siteMeta":{{}},"items":[{items}]}}"#),
-            )
-            .unwrap();
+        // Back-to-back writes can share a filesystem timestamp on Windows.
+        let write = |items: &str, modified| {
+            let mut file = std::fs::File::create(dir.join("data.json")).unwrap();
+            write!(file, r#"{{"siteMeta":{{}},"items":[{items}]}}"#).unwrap();
+            file.set_modified(modified).unwrap();
         };
-        write(r#"{"title":"A","sites":[{"site":"bangumi","id":"7"}]}"#);
+        let item_a = r#"{"title":"A","sites":[{"site":"bangumi","id":"7"}]}"#;
+        let item_b = r#"{"title":"B","sites":[{"site":"bangumi","id":"8"}]}"#;
+        let initial = UNIX_EPOCH + Duration::from_secs(1_700_000_000);
+        write(item_a, initial);
         let service = BgmService::new(scripted(|_, _| panic!("no network")), store, false);
         assert_eq!(service.load_dataset().items.len(), 1);
         assert!(service.air_sites_local_warm(7).is_some());
-        write(concat!(
-            r#"{"title":"A","sites":[{"site":"bangumi","id":"7"}]},"#,
-            r#"{"title":"B","sites":[{"site":"bangumi","id":"8"}]}"#
-        ));
-        // The mtime moved: the next read re-parses (a same-second rewrite is
-        // the known blind spot of mtime memos; the dataset download writes
-        // once per update).
-        std::thread::sleep(std::time::Duration::from_millis(20));
+
+        write(item_b, initial);
+        assert!(service.load_dataset().item_by_bangumi_id(7).is_some());
+
+        let updated = initial + Duration::from_secs(60);
+        write(&format!("{item_a},{item_b}"), updated);
         assert_eq!(service.load_dataset().items.len(), 2);
     }
 

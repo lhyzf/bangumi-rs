@@ -14,7 +14,7 @@
 
 版本取自根 [Cargo.toml](../Cargo.toml) 的 `workspace.package.version`，使用 `主版本.次版本.修订号`，并与 [Cargo.lock](../Cargo.lock) 和[更新日志](../changelog/CHANGELOG.md)保持一致。
 
-- [Check](../.github/workflows/check.yml) 在 PR 和手动触发时运行，覆盖三种平台的代码检查、测试、文档和打包验证。普通分支推送不触发构建。
+- [Check](../.github/workflows/check.yml) 在 PR 和手动触发时运行，覆盖三种平台的代码检查、测试、文档和打包验证。每个平台作业限时 90 分钟。Check 的开发构建和测试关闭编译优化、减少调试信息，保留调试断言。普通分支推送不触发构建。
 - [Release](../.github/workflows/release.yml) 手动运行时只上传 Actions 产物。推送 `v*` 标签时，标签必须与工作区版本完全匹配，例如 `1.0.0` 对应 `v1.0.0`。
 - 标签构建的三个直发包全部成功后，`publish` 创建 GitHub Release，附两个 ZIP、一个 DMG 和 `SHA256SUMS`。设置 `STORE_IDENTITY` 后另行构建两份 MSIX，仅保留在 Actions。商店作业的结果不影响直发。
 

@@ -59,9 +59,7 @@ impl View {
             .min_h(px(0.))
             .w_full()
             .items_center()
-            // Row 1: the 32 px spacer under the title row.
             .child(div().h(px(32.)))
-            // Row 2 (the star row): the figure centred in the slack.
             .child(
                 div()
                     .flex()
@@ -75,23 +73,35 @@ impl View {
             .child(
                 div()
                     .flex()
+                    .w_full()
+                    .flex_wrap()
                     .justify_center()
                     .child(
                         flat_button(&p, theme::label("actions.login.confirm"))
                             .dispatch_on(Action::StartLogin, cx)
-                            .w(px(80.))
+                            .min_w(px(80.))
                             .m(px(5.)),
                     )
                     .child(
                         flat_button(&p, theme::label("actions.login.guest"))
                             .dispatch_on(Action::GuestAccess, cx)
-                            .w(px(80.))
+                            .min_w(px(80.))
                             .m(px(5.)),
                     ),
             )
-            // Row 4: the 24 px spacer.
-            .child(div().h(px(24.)))
-            // Row 5: the bottom hyperlink (its `NavigateUri`).
+            .child(
+                div()
+                    .w_full()
+                    .min_h(px(24.))
+                    .flex_shrink_0()
+                    .flex()
+                    .flex_col()
+                    .justify_center()
+                    .text_center()
+                    .text_size(theme::caption())
+                    .text_color(p.muted)
+                    .child(theme::label("pages.login.tagline")),
+            )
             .child(
                 div().w_full().flex().justify_center().child(
                     text_button(&p, "https://bgm.tv/")

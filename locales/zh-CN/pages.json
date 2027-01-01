@@ -148,12 +148,12 @@
   },
   "about": {
     "versionLine": "版本：Bangumi（非官方）v{version}",
-    "edition": "{version} · 重制版",
-    "tagline": "快速、简洁的 Bangumi.tv 桌面客户端。",
+    "edition": "{version} · 许愿版",
+    "tagline": "番组计划的第三方客户端，适用于 Windows 和 macOS。",
     "credit": "用 Rust 与 GPUI 构建，设计灵感来自 Argus。",
     "artworkCredit": "应用图标及应用内插图由 {artist} 授权使用。",
-    "copyrightBangumi": "© 2008-2026 Bangumi (a.k.a.Chobits), some rights reserved",
-    "copyrightAuthor": "© 2026 {author}",
+    "copyrightBangumi": "© 2008-2027 Bangumi (a.k.a.Chobits), some rights reserved",
+    "copyrightAuthor": "© 2026-2027 {author}",
     "whatsNew": "更新内容",
     "support": "项目与支持",
     "licenseDesc": "采用 AGPL-3.0-or-later 许可，不提供担保。第三方声明见随附的 NOTICE。",
@@ -168,13 +168,13 @@
       "licenseAction": "查看许可证"
     },
     "community": {
-      "website": "官方网站",
+      "website": "番组计划官网",
       "repository": "GitHub 仓库",
       "issues": "问题反馈",
       "releases": "发行版"
     }
   },
   "login": {
-    "tagline": "登录后同步收视进度、收藏与评分"
+    "tagline": "番组计划第三方客户端"
   }
 }

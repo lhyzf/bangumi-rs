@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Generate THIRD-PARTY-NOTICES.txt from the resolved dependency graph.
 
-Reads `cargo metadata` (locked), resolves every registry package to its
-extracted source directory and indexes repeated texts by content.
+Collect normal and build dependencies across the release targets and
+index repeated license texts by content.
 
 Usage:
     python3 scripts/notices.py            # write THIRD-PARTY-NOTICES.txt
@@ -19,6 +19,8 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = REPO_ROOT / "THIRD-PARTY-NOTICES.txt"
+RELEASE_TARGETS = ("x86_64-pc-windows-msvc", "aarch64-pc-windows-msvc", "aarch64-apple-darwin")
+RELEASE_ROOTS = ("bangumi", "bangumi-cli")
 LICENSE_NAMES = (
     "LICENSE",
     "LICENSE.txt",
@@ -30,60 +32,65 @@ LICENSE_NAMES = (
 )
 
 
-def cargo_metadata() -> dict:
+def cargo(command: str, *args: str) -> str:
     result = subprocess.run(
-        ["cargo", "metadata", "--format-version", "1", "--locked"],
+        ["cargo", command, "--locked", "--color", "never", *args],
         cwd=REPO_ROOT,
         capture_output=True,
         encoding="utf-8",
     )
     if result.returncode != 0:
-        sys.exit("cargo metadata failed. Check the lockfile and registry access.")
-    return json.loads(result.stdout)
+        sys.exit(f"cargo {command} failed. Check the release targets, lockfile and registry access.")
+    return result.stdout
 
 
-def shipped_ids(meta: dict) -> set[str]:
-    """Package ids reachable (normal + build edges) from the shipped binaries.
-
-    All release targets must produce the same inventory, regardless of
-    which one regenerates this file.
-    """
-    result = subprocess.run(
-        [
-            "cargo",
-            "tree",
-            "--locked",
-            "--target",
-            "x86_64-pc-windows-msvc",
-            "--target",
-            "aarch64-pc-windows-msvc",
-            "--target",
-            "aarch64-apple-darwin",
-            "--edges",
-            "normal,build",
-            "--prefix",
-            "none",
-            "--format",
-            "{p}",
-            "-p",
-            "bangumi",
-            "-p",
-            "bangumi-cli",
-        ],
-        cwd=REPO_ROOT,
-        capture_output=True,
-        encoding="utf-8",
+def active_packages() -> set[str]:
+    """Only the release binaries should activate optional dependencies."""
+    tree = cargo(
+        "tree", "--edges", "normal,build", "--prefix", "none", "--format", "{p}",
+        *(arg for target in RELEASE_TARGETS for arg in ("--target", target)),
+        *(arg for root in RELEASE_ROOTS for arg in ("-p", root)),
     )
-    if result.returncode != 0:
-        sys.exit("cargo tree failed. Check the release targets and lockfile.")
-    ids = set()
-    for line in result.stdout.splitlines():
-        line = line.strip()
-        if line:
-            # "{p}" prints `name vversion (source)`, or `name vversion` for
-            # path packages; compare on the source-less identity.
-            ids.add(line.split(" (")[0])
-    return ids
+    # Strip source paths and Cargo's repeated-subtree markers.
+    return {line.split(" (")[0] for line in tree.splitlines() if line.strip()}
+
+
+def target_packages(meta: dict, active: set[str]) -> dict[str, dict]:
+    """Walk one target's resolved edges, retaining Cargo's package IDs."""
+    packages = {pkg["id"]: pkg for pkg in meta["packages"]}
+    nodes = {node["id"]: node for node in meta["resolve"]["nodes"]}
+    members = set(meta["workspace_members"])
+    pending = [key for key in members if packages[key]["name"] in RELEASE_ROOTS]
+    seen = set()
+    while pending:
+        key = pending.pop()
+        if key in seen:
+            continue
+        seen.add(key)
+        # Metadata can enable features from dev-dependencies. Conversely, tree
+        # selects build dependencies for the current host even with --target.
+        # Keep required target edges and let the release tree gate optional ones.
+        optional = {(d["name"], d["kind"]) for d in packages[key]["dependencies"] if d["optional"]}
+        for dep in nodes[key]["deps"]:
+            child = packages[dep["pkg"]]
+            enabled = f"{child['name']} v{child['version']}" in active
+            for edge in dep["dep_kinds"]:
+                kind = edge["kind"]
+                if kind in (None, "build") and (enabled or (child["name"], kind) not in optional):
+                    pending.append(dep["pkg"])
+                    break
+    # Vendored dependencies are outside the workspace and need their own notices.
+    return {key: packages[key] for key in seen - members}
+
+
+def shipped_packages() -> list[dict]:
+    active = active_packages()
+    packages = {}
+    for target in RELEASE_TARGETS:
+        meta = json.loads(cargo("metadata", "--format-version", "1", "--filter-platform", target))
+        packages.update(target_packages(meta, active))
+    return sorted(packages.values(),
+                  key=lambda p: (p["name"].lower(), p["version"], p["source"] or ""))
 
 
 def license_files(manifest_path: Path) -> list[Path]:
@@ -101,7 +108,7 @@ def license_files(manifest_path: Path) -> list[Path]:
     return found
 
 
-def render(meta: dict) -> str:
+def render(packages: list[dict]) -> str:
     lines = [
         "THIRD-PARTY NOTICES",
         "===================",
@@ -110,16 +117,6 @@ def render(meta: dict) -> str:
         "Matching texts are printed once. A dash means no license file was found in the package.",
         "",
     ]
-    shipped = shipped_ids(meta)
-    packages = [
-        p
-        for p in meta["packages"]
-        # Registry crates plus vendored third-party trees; workspace members
-        # are covered by the repository's own LICENSE.
-        if (p["source"] is not None or "vendor" in Path(p["manifest_path"]).parts)
-        and f"{p['name']} v{p['version']}" in shipped
-    ]
-    packages.sort(key=lambda p: (p["name"].lower(), p["version"], p["source"] or ""))
     texts = {}
     for pkg in packages:
         refs = []
@@ -145,7 +142,7 @@ def render(meta: dict) -> str:
 
 
 def main() -> None:
-    text = render(cargo_metadata())
+    text = render(shipped_packages())
     if "--check" in sys.argv[1:]:
         current = OUTPUT.read_text(encoding="utf-8") if OUTPUT.exists() else ""
         if current != text:

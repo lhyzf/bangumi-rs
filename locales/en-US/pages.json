@@ -151,12 +151,12 @@
   },
   "about": {
     "versionLine": "Version: Bangumi (unofficial) v{version}",
-    "edition": "{version} · Remake",
-    "tagline": "A fast, clean desktop client for Bangumi.tv.",
+    "edition": "{version} · Wish Edition",
+    "tagline": "A third-party Bangumi client for Windows and macOS.",
     "credit": "Built with Rust and GPUI. Design inspired by Argus.",
     "artworkCredit": "App icon and illustrations used with permission from {artist}.",
-    "copyrightBangumi": "© 2008-2026 Bangumi (a.k.a.Chobits), some rights reserved",
-    "copyrightAuthor": "© 2026 {author}",
+    "copyrightBangumi": "© 2008-2027 Bangumi (a.k.a.Chobits), some rights reserved",
+    "copyrightAuthor": "© 2026-2027 {author}",
     "whatsNew": "What's new",
     "support": "Project and support",
     "licenseDesc": "Licensed under AGPL-3.0-or-later without warranty. See NOTICE for third-party credits.",
@@ -171,13 +171,13 @@
       "licenseAction": "View license"
     },
     "community": {
-      "website": "Official website",
+      "website": "Bangumi website",
       "repository": "GitHub repository",
       "issues": "Issues",
       "releases": "Releases"
     }
   },
   "login": {
-    "tagline": "Sign in to sync watch progress, collection and ratings"
+    "tagline": "Third-party client for Bangumi"
   }
 }
