@@ -4,7 +4,7 @@ members = ["crates/bangumi-core", "crates/bangumi-app", "crates/bangumi-view-log
 exclude = ["vendor/gpui", "vendor/gpui_platform_windows", "vendor/gpui_renderer_d3d11"]
 
 [workspace.package]
-version = "1.0.0"
+version = "1.0.1"
 edition = "2024"
 rust-version = "1.100.0"
 license = "AGPL-3.0-or-later"

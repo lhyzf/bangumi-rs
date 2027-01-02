@@ -1,11 +1,12 @@
 # 更新日志
 
-## 未发布
+## 1.0.1 — 2027-01-02
 
-### 不兼容变更
+### 不兼容变更与升级提示
 
-- **命令行**　移除 Windows ZIP 的 `bangumi-cli.exe` 和 macOS 的 `bangumi --cli`。依赖这些命令的脚本需改用桌面应用或 [MCP 工具](../docs/mcp.md)，原有 JSON 命令不能直接传给 MCP。
-- **Windows ZIP 的 MCP 配置**　将 `bangumi-cli.exe mcp` 改为 `bangumi.exe --mcp`，或从「设置 → AI 访问」重新复制配置并重启 MCP 客户端。商店版和 macOS 的 MCP 启动方式不变。
+- **命令行脚本**　Windows ZIP 不再附带 `bangumi-cli.exe`，macOS 移除了 `bangumi --cli`。依赖原有 JSON 命令的脚本需要改写，可通过 MCP 客户端调用对应工具。
+- **Windows ZIP**　退出应用和 MCP，将新版本解压到空目录。使用 MCP 的用户请从「设置 → AI 访问」重新复制配置，或将 `bangumi-cli.exe mcp` 改为 `bangumi.exe --mcp`，然后重新连接。详见 [MCP 升级说明](../docs/mcp.md#从-100-升级)。
+- **MCP**　各平台均保留全部 11 个工具。商店版和 macOS 的启动方式不变。
 
 ### 修复
 
