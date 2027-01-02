@@ -1,4 +1,4 @@
-//! Progress-card assembly shared by the UI jobs and the CLI: the watching
+//! Progress-card assembly shared by UI jobs and MCP. The watching
 //! list plus the cached subjects/progress become the derived cards the pages
 //! render (`bangumi_view_logic::watch::WatchProgress`).
 

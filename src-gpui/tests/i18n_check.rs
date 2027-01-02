@@ -63,7 +63,7 @@ impl Repo {
     }
 }
 
-/// Scan the layers that render text. Domain models and CLI output are separate.
+/// Scan the layers that render text. Domain models and MCP responses are separate.
 fn rust_files(root: &Path) -> Vec<String> {
     let mut out = Vec::new();
     for dir in ["src-gpui/src", "crates/bangumi-view-logic/src"] {

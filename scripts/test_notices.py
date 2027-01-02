@@ -8,10 +8,11 @@ import notices
 
 
 def metadata(tool):
-    # The CLI and GUI share a workspace crate. Only the GUI uses a native tool.
+    # Include MCP through the desktop binary, but exclude unrelated workspace members.
     deps = {
-        "bangumi": [("shared", None), (tool, "build"), ("test-only", "dev")],
-        "bangumi-cli": [("shared", None), ("cli-lib", None)],
+        "bangumi": [("shared", None), ("bangumi-mcp", None), (tool, "build"), ("test-only", "dev")],
+        "bangumi-mcp": [("shared", None), ("mcp-lib", None)],
+        "unused": [("unused-lib", None)],
         "shared": [("vendored", None), ("optional", None)],
         tool: [("tool-lib", None)],
         "test-only": [("test-helper", None)],
@@ -31,7 +32,7 @@ def metadata(tool):
             "id": name,
             "deps": [{"pkg": child, "dep_kinds": [{"kind": kind}]} for child, kind in children],
         })
-    return {"packages": packages, "workspace_members": ["bangumi", "bangumi-cli", "shared"],
+    return {"packages": packages, "workspace_members": ["bangumi", "bangumi-mcp", "shared", "unused"],
             "resolve": {"nodes": nodes}}
 
 
@@ -51,7 +52,7 @@ class NoticesTest(unittest.TestCase):
             ):
                 result = notices.shipped_packages()
                 self.assertEqual([p["name"] for p in result], [
-                    "apple-tool", "cli-lib", "tool-lib", "vendored", "windows-tool",
+                    "apple-tool", "mcp-lib", "tool-lib", "vendored", "windows-tool",
                 ])
 
     def test_optional_dependencies_require_the_release_version(self):

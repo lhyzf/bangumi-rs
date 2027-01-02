@@ -1,27 +1,7 @@
 use super::*;
 use bangumi_view_logic::{episode::batch_seen_selection, watch::collect_episode_for_sort};
 
-#[derive(Debug, Clone, Copy, PartialEq)]
-pub enum EpisodeTarget {
-    Number(f64),
-    Id(i64),
-}
-
 impl EpisodeTarget {
-    pub(crate) fn number(value: Option<f64>) -> Result<Self, String> {
-        value
-            .filter(|n| n.is_finite() && *n >= 0.)
-            .map(Self::Number)
-            .ok_or_else(|| "集数需要非负数字".into())
-    }
-
-    pub(crate) fn id(value: Option<i64>) -> Result<Self, String> {
-        value
-            .filter(|id| *id > 0)
-            .map(Self::Id)
-            .ok_or_else(|| "章节 ID 需要正整数".into())
-    }
-
     fn resolve(self, eps: &[Episode]) -> Result<i64, String> {
         let mut matches = eps.iter().filter(|ep| match self {
             Self::Number(n) => ep.sort == n,

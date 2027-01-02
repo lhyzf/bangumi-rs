@@ -9,9 +9,9 @@
 macOS 使用 Xcode Command Line Tools，下文的 `python` 命令在 macOS 上使用 `python3`。演示不需要登录。
 
 ```sh
-cargo build --locked -p bangumi -p bangumi-cli
+cargo build --locked -p bangumi
 cargo run --locked -p bangumi -- --demo --page progress
-cargo run --locked -p bangumi-cli -- --demo progress
+cargo test --locked -p bangumi-mcp
 ```
 
 使用[边界样例](docs/alignment.md#可复现的边界场景)复现异常数据。
@@ -34,7 +34,7 @@ python scripts/check_repo.py
 cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
 cargo build --workspace --tests --locked
 cargo test --workspace --locked
-cargo build --locked -p bangumi -p bangumi-cli
+cargo build --locked -p bangumi
 cargo doc --workspace --no-deps --locked
 python scripts/test_notices.py
 python scripts/notices.py --check
@@ -59,7 +59,7 @@ python scripts/notices.py --check
 # PowerShell 7
 $env:BANGUMI_CLIENT_ID = Read-Host 'App ID'
 $env:BANGUMI_CLIENT_SECRET = Read-Host 'App Secret' -MaskInput
-cargo build --locked -p bangumi -p bangumi-cli
+cargo build --locked -p bangumi
 Remove-Item Env:BANGUMI_CLIENT_SECRET, Env:BANGUMI_CLIENT_ID
 ```
 
@@ -68,12 +68,12 @@ Remove-Item Env:BANGUMI_CLIENT_SECRET, Env:BANGUMI_CLIENT_ID
 read -r -p 'App ID: ' BANGUMI_CLIENT_ID
 read -rs -p 'App Secret: ' BANGUMI_CLIENT_SECRET
 export BANGUMI_CLIENT_ID BANGUMI_CLIENT_SECRET
-cargo build --locked -p bangumi -p bangumi-cli
+cargo build --locked -p bangumi
 unset BANGUMI_CLIENT_SECRET BANGUMI_CLIENT_ID
 ```
 
 桌面程序中的静态值可以被提取，请使用专用的应用注册，不要复用服务器密钥。
-CLI 与 MCP 复用同一数据目录下的桌面会话。自动刷新授权需要发起登录的 OAuth 应用配置。
+MCP 复用同一数据目录下的桌面会话。自动刷新授权需要发起登录的 OAuth 应用配置。
 
 ## 代码与文档
 
@@ -87,7 +87,7 @@ CLI 与 MCP 复用同一数据目录下的桌面会话。自动刷新授权需�
   等待同一张图片的请求也能结束并重试。改成 `panic = "abort"` 会使这些路径直接终止进程。
 - 注释用英文，解释非显然的约束、兼容原因、算法和上游出处。复现步骤放在测试或维护文档。
   过期计划、临时测量、内部编号和逐步修改过程不入库。
-- 功能限制更新[功能基线](docs/alignment.md)，命令和工具更新[CLI 与 MCP](docs/cli.md)，
+- 功能限制更新[功能基线](docs/alignment.md)，工具与授权更新 [MCP 文档](docs/mcp.md)，
   数据、权限或联网变化同步[本地数据](docs/data-layout.md)与[隐私说明](PRIVACY.md)。
   用户可见变化在[更新日志](changelog/CHANGELOG.md)的「未发布」下按功能合并。
 
@@ -95,5 +95,5 @@ CLI 与 MCP 复用同一数据目录下的桌面会话。自动刷新授权需�
 
 PR 聚焦一个主题，说明变化、实际验证的平台和未覆盖项。使用 Conventional Commits，
 如 `fix(ui): 修复窄窗口标题截断`。类型按性质选 `fix`、`feat`、`perf`、`docs` 等，
-范围可选 `core`、`view-logic`、`app`、`cli`、`ui`，跨模块省略。
+范围可选 `core`、`view-logic`、`app`、`mcp`、`ui`，跨模块省略。
 首行用中文描述可见结果，正文说明原因与影响。不兼容改动使用 `!` 和 `BREAKING CHANGE:` 页脚。

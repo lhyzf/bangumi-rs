@@ -135,7 +135,7 @@ impl Drop for CacheFlusher {
         if let Some(handle) = self.handle.take() {
             let _ = handle.join();
         }
-        // Drop path (CLI/MCP exit, app teardown): flush whatever the timer
+        // Drop path (MCP exit, app teardown): flush whatever the timer
         // had not reached. A clean cache makes this a no-op.
         flush_once(&self.shared);
     }
@@ -375,7 +375,7 @@ mod tests {
     #[test]
     fn dropping_the_flusher_writes_the_pending_changes() {
         // 退出强制 flush (Drop 兜底): nothing is lost even when the timer
-        // never got a chance (CLI one-shots, MCP sessions, app teardown).
+        // never got a chance (MCP sessions, app teardown).
         let (cache, store, dir) = scratch("stop");
         {
             let flusher =

@@ -17,7 +17,7 @@ name = "bangumi_native"
 bangumi-core.workspace = true
 bangumi-app.workspace = true
 bangumi-view-logic.workspace = true
-bangumi-cli = { path = "../crates/bangumi-cli" }
+bangumi-mcp = { path = "../crates/bangumi-mcp" }
 gpui-kit = "=1.1.0"
 serde.workspace = true
 serde_json.workspace = true

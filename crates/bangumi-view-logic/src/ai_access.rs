@@ -6,64 +6,32 @@
 //! `AccessStatus` — `crates/argus-app/src/automation/protocol.rs:181-210` —
 //! and the short local time in `pages/settings/mod.rs:62-74`).
 //!
-//! Access here is the stdio MCP server of the CLI (`bangumi-cli mcp`, the
-//! `mcp` module of `bangumi-cli`), not Argus's local pipe: there is no
-//! listening state to report. The client's self-reported name is a label,
-//! never a basis for granting access.
+//! Clients start their own MCP process over stdio. The self-reported name
+//! is a display label, never a basis for granting access.
 
 use std::path::{Path, PathBuf};
 
 pub mod audit;
 
-/// The desktop entry point uses a flag, the CLI a subcommand.
-pub fn mcp_command(
-    current_exe: Option<&Path>,
-    demo: bool,
-    use_desktop: bool,
-) -> (PathBuf, &'static [&'static str]) {
-    if use_desktop {
-        let fallback = if cfg!(windows) {
-            "bangumi.exe"
-        } else {
-            "bangumi"
-        };
-        let program = current_exe.map_or_else(|| PathBuf::from(fallback), Path::to_owned);
-        let args: &[&str] = if demo {
-            &["--demo", "--mcp"]
-        } else {
-            &["--mcp"]
-        };
-        (program, args)
+/// Launch the same application and profile that own these access settings.
+/// This also preserves the login executable's Keychain access on macOS.
+pub fn mcp_command(current_exe: Option<&Path>, demo: bool) -> (PathBuf, &'static [&'static str]) {
+    let program = current_exe.map_or_else(
+        || {
+            PathBuf::from(if cfg!(windows) {
+                "bangumi.exe"
+            } else {
+                "bangumi"
+            })
+        },
+        Path::to_owned,
+    );
+    let args: &[&str] = if demo {
+        &["--demo", "--mcp"]
     } else {
-        (cli_program(current_exe), cli_args(demo))
-    }
-}
-
-/// Keep the copied command in the same profile as the permission switches.
-pub fn cli_args(demo: bool) -> &'static [&'static str] {
-    if demo { &["--demo", "mcp"] } else { &["mcp"] }
-}
-
-/// The Windows ZIP and development builds keep the separate CLI beside
-/// the running GUI. The running image's extension is kept
-/// (`bangumi.exe` → `bangumi-cli.exe`). Argus fills its
-/// `AccessStatus.program` from `std::env::current_exe` the same way
-/// (`src-gpui/src/automation.rs::command`); the runtime reads that path and
-/// injects it here, so the joining stays pure and testable.
-///
-/// Fall back to `PATH` lookup when the executable directory is unavailable.
-pub fn cli_program(current_exe: Option<&Path>) -> PathBuf {
-    let Some(exe) = current_exe else {
-        return PathBuf::from("bangumi-cli");
+        &["--mcp"]
     };
-    let Some(dir) = exe.parent().filter(|dir| !dir.as_os_str().is_empty()) else {
-        return PathBuf::from("bangumi-cli");
-    };
-    let name = match exe.extension() {
-        Some(extension) => format!("bangumi-cli.{}", extension.to_string_lossy()),
-        None => "bangumi-cli".to_owned(),
-    };
-    dir.join(name)
+    (program, args)
 }
 
 /// The command as a command line: the program quoted where it has a space,
@@ -172,68 +140,54 @@ mod tests {
     }
 
     #[test]
-    fn demo_and_real_client_commands_use_their_own_profile() {
-        assert_eq!(cli_args(false), ["mcp"]);
-        assert_eq!(cli_args(true), ["--demo", "mcp"]);
+    fn mcp_keeps_the_running_image_and_profile_on_all_channels() {
+        for exe in [
+            Path::new("bin/bangumi.exe"),
+            Path::new("Apps/Example Bangumi/bangumi.exe"),
+            Path::new("/Applications/Contoso.app/Contents/MacOS/bangumi"),
+        ] {
+            let (program, args) = mcp_command(Some(exe), false);
+            assert_eq!(program, exe);
+            assert_eq!(args, ["--mcp"]);
+            let (program, args) = mcp_command(Some(exe), true);
+            assert_eq!(program, exe);
+            assert_eq!(args, ["--demo", "--mcp"]);
+        }
     }
 
     #[test]
-    fn the_cli_program_is_the_running_image_s_sibling() {
+    fn a_missing_image_path_uses_the_desktop_program_name() {
+        let (program, args) = mcp_command(None, false);
         assert_eq!(
-            cli_program(Some(Path::new("/srv/build/target/debug/bangumi"))),
-            PathBuf::from("/srv/build/target/debug/bangumi-cli")
+            program,
+            Path::new(if cfg!(windows) {
+                "bangumi.exe"
+            } else {
+                "bangumi"
+            })
         );
-    }
-
-    #[test]
-    fn desktop_mcp_keeps_the_login_executable_and_profile() {
-        let exe = Path::new("/Applications/Contoso.app/Contents/MacOS/bangumi");
-        let (program, args) = mcp_command(Some(exe), false, true);
-        assert_eq!(program, exe);
         assert_eq!(args, ["--mcp"]);
-        assert_eq!(mcp_command(Some(exe), true, true).1, ["--demo", "--mcp"]);
-        let (program, args) = mcp_command(Some(Path::new("bin/bangumi.exe")), true, false);
-        assert_eq!(program, Path::new("bin/bangumi-cli.exe"));
-        assert_eq!(args, ["--demo", "mcp"]);
     }
 
     #[test]
-    fn the_cli_keeps_the_running_image_s_extension() {
+    fn only_the_command_line_quotes_the_executable_path() {
+        assert_eq!(command_line(["bangumi", "--mcp"]), "bangumi --mcp");
+        let path = "Apps/Example Bangumi/bangumi.exe";
+        let (program, args) = mcp_command(Some(Path::new(path)), true);
+        let name = program.to_str().unwrap();
         assert_eq!(
-            cli_program(Some(Path::new("/srv/build/bin/bangumi.exe"))),
-            PathBuf::from("/srv/build/bin/bangumi-cli.exe")
+            command_line([name].into_iter().chain(args.iter().copied())),
+            "\"Apps/Example Bangumi/bangumi.exe\" --demo --mcp"
         );
-    }
-
-    #[test]
-    fn without_a_directory_the_cli_is_its_plain_name() {
-        assert_eq!(cli_program(None), PathBuf::from("bangumi-cli"));
-        assert_eq!(
-            cli_program(Some(Path::new("bangumi"))),
-            PathBuf::from("bangumi-cli")
-        );
-    }
-
-    #[test]
-    fn the_command_line_quotes_parts_with_spaces() {
-        assert_eq!(command_line(["bangumi-cli", "mcp"]), "bangumi-cli mcp");
-        assert_eq!(
-            command_line(["/opt/Bangumi CLI/bin/bangumi-cli", "mcp"]),
-            "\"/opt/Bangumi CLI/bin/bangumi-cli\" mcp"
-        );
-    }
-
-    #[test]
-    fn the_client_config_is_the_mcp_servers_entry() {
-        let config = client_config("bangumi", "bangumi-cli", &["mcp"]);
+        let config = client_config("bangumi", name, args);
         let parsed: serde_json::Value = serde_json::from_str(&config).unwrap();
         assert_eq!(
             parsed,
             serde_json::json!({
                 "mcpServers": {
                     "bangumi": {
-                        "command": "bangumi-cli",
-                        "args": ["mcp"],
+                        "command": path,
+                        "args": ["--demo", "--mcp"],
                     }
                 }
             })

@@ -208,7 +208,7 @@ impl Store {
 
 /// Replace the destination only after writing a complete file beside it.
 pub fn write_atomic(path: &Path, bytes: &[u8]) -> io::Result<()> {
-    // A CLI, MCP process and GUI may write the same destination concurrently.
+    // MCP and the GUI may write the same destination concurrently.
     use std::sync::atomic::{AtomicU64, Ordering};
     static NEXT: AtomicU64 = AtomicU64::new(0);
     let id = NEXT.fetch_add(1, Ordering::Relaxed);

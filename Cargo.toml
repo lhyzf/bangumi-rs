@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/bangumi-core", "crates/bangumi-app", "crates/bangumi-view-logic", "crates/bangumi-cli", "src-gpui"]
+members = ["crates/bangumi-core", "crates/bangumi-app", "crates/bangumi-view-logic", "crates/bangumi-mcp", "src-gpui"]
 exclude = ["vendor/gpui", "vendor/gpui_platform_windows", "vendor/gpui_renderer_d3d11"]
 
 [workspace.package]

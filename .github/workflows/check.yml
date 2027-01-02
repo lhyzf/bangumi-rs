@@ -44,8 +44,8 @@ jobs:
         run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
       - name: Test (offline, demo fixtures)
         run: cargo test --workspace --locked
-      - name: Build desktop binaries
-        run: cargo build --locked -p bangumi ${{ runner.os == 'Windows' && '-p bangumi-cli' || '' }}
+      - name: Build desktop application
+        run: cargo build --locked -p bangumi
       - name: Check Windows ZIP
         if: runner.os == 'Windows'
         run: python scripts/windows.py zip --arch ${{ matrix.os == 'windows-11-arm' && 'arm64' || 'x64' }} --smoke

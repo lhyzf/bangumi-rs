@@ -2,6 +2,11 @@
 
 ## 未发布
 
+### 不兼容变更
+
+- **命令行**　移除 Windows ZIP 的 `bangumi-cli.exe` 和 macOS 的 `bangumi --cli`。依赖这些命令的脚本需改用桌面应用或 [MCP 工具](../docs/mcp.md)，原有 JSON 命令不能直接传给 MCP。
+- **Windows ZIP 的 MCP 配置**　将 `bangumi-cli.exe mcp` 改为 `bangumi.exe --mcp`，或从「设置 → AI 访问」重新复制配置并重启 MCP 客户端。商店版和 macOS 的 MCP 启动方式不变。
+
 ### 修复
 
 - **macOS**　在「设置 → 语言与外观」调整「界面缩放」后，文字、图标和控件会一起缩放。启动时也会应用之前保存的比例。

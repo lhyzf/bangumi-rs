@@ -19,6 +19,26 @@ pub struct ServiceBackend {
 }
 
 impl ServiceBackend {
+    /// Match the desktop profile and defer cache writes to a running window.
+    pub(crate) fn open(demo: bool) -> Result<Self, String> {
+        let store = Store::open_default_for(demo)
+            .map_err(|_| "cannot open the data directory".to_string())?;
+        let transport: Box<dyn bangumi_app::Transport> = if demo {
+            Box::new(bangumi_app::demo::DemoTransport)
+        } else {
+            let settings = store
+                .load_json::<Settings>("settings.json")
+                .unwrap_or_default();
+            Box::new(bangumi_app::UreqTransport::with_proxy(
+                &settings.proxy_mode,
+                &settings.proxy_url,
+            ))
+        };
+        let service = BgmService::with_deferred_session(transport, store.clone(), demo);
+        service.defer_cache_to_gui();
+        Ok(Self::new(service, store))
+    }
+
     pub fn new(service: BgmService, store: Store) -> Self {
         Self { service, store }
     }
@@ -32,7 +52,7 @@ impl ServiceBackend {
 }
 
 impl Backend for ServiceBackend {
-    fn ask(&mut self, task: &Task) -> Result<serde_json::Value, String> {
+    fn ask(&mut self, task: Task) -> Result<serde_json::Value, String> {
         let now = self.now();
         answers::answer(&self.service, task, now, self.offset_at(now))
     }

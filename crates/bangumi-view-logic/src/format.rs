@@ -116,7 +116,7 @@ pub fn double_to_string(v: f64, n: usize) -> String {
     text
 }
 
-/// Use an em dash when no catalog is registered, including in CLI tests.
+/// Use an em dash when no catalog is registered, including in MCP tests.
 pub fn missing() -> String {
     template("format.missing", "—")
 }

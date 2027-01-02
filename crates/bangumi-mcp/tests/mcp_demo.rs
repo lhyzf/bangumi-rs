@@ -5,7 +5,7 @@
 use bangumi_app::demo::DemoTransport;
 use bangumi_app::service::BgmService;
 use bangumi_app::store::Store;
-use bangumi_cli::mcp::{ServiceBackend, Session};
+use bangumi_mcp::{ServiceBackend, Session};
 use bangumi_view_logic::prefs::Settings;
 use serde_json::{Value, json};
 
@@ -22,7 +22,7 @@ fn make_backend(dir: &std::path::Path) -> ServiceBackend {
 fn exchange(backend: &mut ServiceBackend, lines: &[Value]) -> Vec<Value> {
     let input: String = lines.iter().map(|l| format!("{l}\n")).collect();
     let mut output = Vec::new();
-    bangumi_cli::mcp::serve(input.as_bytes(), &mut output, backend).unwrap();
+    bangumi_mcp::serve(input.as_bytes(), &mut output, backend).unwrap();
     String::from_utf8(output)
         .unwrap()
         .lines()

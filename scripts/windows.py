@@ -41,7 +41,7 @@ def check_window_icon(exe: Path) -> None:
         kernel.FreeLibrary(module)
 
 
-def check_pe(exe: Path, arch: str, *, gui: bool) -> None:
+def check_pe(exe: Path, arch: str) -> None:
     with exe.open("rb") as image:
         image.seek(0x3c)
         pe, = struct.unpack("<I", image.read(4))
@@ -49,9 +49,8 @@ def check_pe(exe: Path, arch: str, *, gui: bool) -> None:
         require(image.read(4) == b"PE\0\0", "invalid PE header")
         require(image.read(2) == struct.pack("<H", PE_MACHINE[arch]), f"incorrect architecture: {exe.name}")
         image.seek(pe + 24 + 68)
-        require(image.read(2) == struct.pack("<H", 2 if gui else 3), f"wrong subsystem: {exe.name}")
-    if gui:
-        check_window_icon(exe)
+        require(image.read(2) == struct.pack("<H", 2), "expected a Windows GUI executable")
+    check_window_icon(exe)
 
 
 def check_gui(source: Path, work: Path) -> None:
@@ -68,6 +67,7 @@ def check_gui(source: Path, work: Path) -> None:
                                                              LOCALAPPDATA=str(work)))
     replies = [json.loads(line) for line in result.stdout.splitlines()]
     require(len(replies) == 2 and replies[1]["result"]["isError"] is False, "MCP stdio failed")
+    require(not (profile / "gui.lock").exists(), "MCP started the GUI")
     log = (profile / "logs/mcp.jsonl").read_bytes()
     records = [json.loads(line) for line in log.splitlines()]
     require(log.endswith(b"\n") and len(records) == 2, "MCP JSONL framing failed")
@@ -81,19 +81,17 @@ def check_gui(source: Path, work: Path) -> None:
                 "MCP audit record failed")
 
 
-def payload(work: Path, source: Path, *, cli: bool) -> Path:
+def payload(work: Path, source: Path) -> Path:
     folder = work / "payload"
     folder.mkdir()
     for name in LEGAL:
         shutil.copyfile(ROOT / name, folder / name)
     shutil.copyfile(source / "bangumi.exe", folder / "bangumi.exe")
-    if cli:
-        shutil.copyfile(source / "bangumi-cli.exe", folder / "bangumi-cli.exe")
     return folder
 
 
 def portable(work: Path, source: Path, arch: str) -> Path:
-    folder = payload(work, source, cli=True)
+    folder = payload(work, source)
     suffix = "x86_64" if arch == "x64" else "arm64"
     output = work / f"Bangumi_{version()}_windows-{suffix}.zip"
     with zipfile.ZipFile(output, "x", zipfile.ZIP_DEFLATED) as package:
@@ -102,7 +100,7 @@ def portable(work: Path, source: Path, arch: str) -> Path:
                 package.write(path, path.relative_to(folder).as_posix())
     with zipfile.ZipFile(output) as package:
         require(package.testzip() is None, "corrupt ZIP")
-        require(set(package.namelist()) == {*LEGAL, "bangumi.exe", "bangumi-cli.exe"}, "incorrect ZIP layout")
+        require(sorted(package.namelist()) == sorted((*LEGAL, "bangumi.exe")), "incorrect ZIP layout")
     return output
 
 
@@ -137,7 +135,7 @@ def check_shared_profile(manifest: str) -> None:
 
 
 def msix(work: Path, source: Path, args: argparse.Namespace) -> Path:
-    folder = payload(work, source, cli=False)
+    folder = payload(work, source)
     metadata = dict(identity=args.identity, publisher=args.publisher,
                     display=args.display, publisher_display=args.publisher_display)
     if args.smoke:
@@ -191,18 +189,15 @@ def main() -> None:
     require(os.name == "nt", "use a Windows developer shell")
     store = args.channel == "store"
     source = check_build("microsoft-store" if store else "direct", RUST_ARCH[args.arch], args.smoke)
-    check_pe(source / "bangumi.exe", args.arch, gui=True)
-    if not store:
-        check_pe(source / "bangumi-cli.exe", args.arch, gui=False)
+    check_pe(source / "bangumi.exe", args.arch)
     with tempfile.TemporaryDirectory(prefix="bangumi-windows-") as temp:
         work = Path(temp)
-        if args.smoke:
-            check_gui(source, work)
         if store:
             package = msix(work, source, args)
         else:
             package = portable(work, source, args.arch)
         if args.smoke:
+            check_gui(work / "payload", work)
             print(f"{args.channel} {args.arch} packaging smoke passed. No installation or upload.")
             return
         export(package, ROOT / "dist" / ("store" if store else "assets") / package.name)

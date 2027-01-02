@@ -49,14 +49,8 @@ impl View {
         let on = s.mcp_enabled;
         let demo = self.app.service.read(|service| service.is_demo());
         let exe = std::env::current_exe().ok();
-        // MSIX ships only the GUI. On macOS the same executable that saved
-        // the session can reuse its Keychain access when serving MCP.
-        let (program, args) = ai_access::mcp_command(
-            exe.as_deref(),
-            demo,
-            cfg!(target_os = "macos") || bangumi_core::MICROSOFT_STORE,
-        );
-        let cli = program.to_string_lossy().into_owned();
+        let (program, args) = ai_access::mcp_command(exe.as_deref(), demo);
+        let program = program.to_string_lossy();
 
         // AI 访问：主开关 + 依赖它的写操作 + 审计日志；desc 写能力边界，
         // scope 行写不提供的部分（Argus `settings.ai.{title,desc,scope}`）。
@@ -137,7 +131,7 @@ impl View {
         // into a client that configures its own MCP entry.
         let prompt = bangumi_core::tr!(
             "settings.ai.prompt.text",
-            program = cli.clone(),
+            program = program.as_ref(),
             args = args.join(" ")
         );
         let copy_prompt = ghost_button(&p, theme::label("settings.ai.prompt.copy"))
@@ -160,8 +154,8 @@ impl View {
         // 客户端配置 (Argus `ai_client_card`): the command and the entry a
         // client's configuration file takes.
         let command =
-            ai_access::command_line([cli.as_str()].into_iter().chain(args.iter().copied()));
-        let config = ai_access::client_config(MCP_NAME, &cli, args);
+            ai_access::command_line([program.as_ref()].into_iter().chain(args.iter().copied()));
+        let config = ai_access::client_config(MCP_NAME, &program, args);
         let copy_config = ghost_button(&p, theme::label("settings.ai.client.copyConfig"))
             .icon(COPY_TEXT)
             .dispatch_on(

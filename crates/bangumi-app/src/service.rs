@@ -92,7 +92,7 @@ impl BgmService {
         service
     }
 
-    /// CLI and MCP can handle local commands and access checks without a session.
+    /// MCP can handle local queries and access checks without a session.
     pub fn with_deferred_session(transport: Box<dyn Transport>, store: Store, demo: bool) -> Self {
         Self::build(transport, store, demo, CACHE_FLUSH_INTERVAL)
     }
@@ -126,7 +126,7 @@ impl BgmService {
         self.demo
     }
 
-    /// Let the live GUI own disk snapshots when this is a CLI/MCP session.
+    /// Let the live GUI own disk snapshots when this is an MCP session.
     pub fn defer_cache_to_gui(&self) {
         self.flusher.defer_to_gui();
     }
@@ -1676,7 +1676,7 @@ mod tests {
 
     #[test]
     fn dropping_the_service_writes_what_the_worker_had_not() {
-        // The CLI/MCP exit path: dropping the service flushes through the
+        // The MCP exit path: dropping the service flushes through the
         // worker's Drop (`BgmService` keeps no other write-back state).
         let store = store();
         {

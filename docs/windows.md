@@ -1,11 +1,11 @@
 # Windows 渠道
 
-两种渠道均支持 x64 和 ARM64。
+两种渠道均支持 x64 和 ARM64，都通过 `bangumi.exe --mcp` 启动 MCP。
 
 | 项目 | GitHub ZIP | Microsoft Store MSIX |
 | --- | --- | --- |
 | 安装与更新 | 未签名，解压到固定目录，升级前退出并替换整套程序 | 由商店签名、安装和更新 |
-| 程序 | `bangumi.exe` 和 `bangumi-cli.exe` | 仅 `bangumi.exe`，通过 `--mcp` 启动 MCP |
+| 程序 | `bangumi.exe` | `bangumi.exe` |
 | 登录回调 | 已配置 OAuth 的非演示版启动时登记当前用户的程序路径 | 由[包清单](../packaging/windows/AppxManifest.xml)声明 |
 
 ## 数据与登录
@@ -14,7 +14,7 @@
 
 清单通过 [`unvirtualizedResources`](https://learn.microsoft.com/en-us/windows/msix/desktop/flexible-virtualization) 控制写入虚拟化。Windows 11 仅排除两个正式目录，不含演示目录。Windows 10 对该包写入 AppData 的所有操作关闭虚拟化。注册表使用系统默认规则。
 
-两个渠道都使用 `bangumi-rs://authorize`。切换前先退出原窗口和 MCP。若回调打开了另一渠道，在 Windows「默认应用」中检查协议关联，再重新登录。移动 ZIP 目录后从新位置启动一次。程序路径变化后，重新复制[设置页的 MCP 启动命令](cli.md)。
+两个渠道都使用 `bangumi-rs://authorize`。切换前先退出原窗口和 MCP。若回调打开了另一渠道，在 Windows「默认应用」中检查协议关联，再重新登录。移动 ZIP 目录后从新位置启动一次。程序路径变化后，重新复制[设置页的 MCP 启动命令](mcp.md)。
 
 ## 商店构建
 
@@ -38,7 +38,7 @@ MSIX 构建启用 Cargo 的 `microsoft-store` feature。两个架构共用产品
 ```powershell
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
-cargo build --locked -p bangumi -p bangumi-cli
+cargo build --locked -p bangumi
 python scripts/windows.py zip --smoke
 cargo build --locked -p bangumi --features microsoft-store
 python scripts/windows.py store --smoke
@@ -47,7 +47,7 @@ python scripts/windows.py store --smoke
 `store --smoke` 使用虚构的商店身份，不安装 MSIX。正式构建需提供 [OAuth 配置](../CONTRIBUTING.md#本地登录配置)，生成 MSIX 时还需上表四项环境变量。
 
 ```powershell
-cargo build --locked --release -p bangumi -p bangumi-cli
+cargo build --locked --release -p bangumi
 python scripts/windows.py zip
 cargo build --locked --release -p bangumi --features microsoft-store
 python scripts/windows.py store

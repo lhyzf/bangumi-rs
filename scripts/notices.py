@@ -20,7 +20,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = REPO_ROOT / "THIRD-PARTY-NOTICES.txt"
 RELEASE_TARGETS = ("x86_64-pc-windows-msvc", "aarch64-pc-windows-msvc", "aarch64-apple-darwin")
-RELEASE_ROOTS = ("bangumi", "bangumi-cli")
+RELEASE_ROOT = "bangumi"
 LICENSE_NAMES = (
     "LICENSE",
     "LICENSE.txt",
@@ -45,11 +45,11 @@ def cargo(command: str, *args: str) -> str:
 
 
 def active_packages() -> set[str]:
-    """Only the release binaries should activate optional dependencies."""
+    """Only the desktop release should activate optional dependencies."""
     tree = cargo(
         "tree", "--edges", "normal,build", "--prefix", "none", "--format", "{p}",
         *(arg for target in RELEASE_TARGETS for arg in ("--target", target)),
-        *(arg for root in RELEASE_ROOTS for arg in ("-p", root)),
+        "-p", RELEASE_ROOT,
     )
     # Strip source paths and Cargo's repeated-subtree markers.
     return {line.split(" (")[0] for line in tree.splitlines() if line.strip()}
@@ -60,7 +60,7 @@ def target_packages(meta: dict, active: set[str]) -> dict[str, dict]:
     packages = {pkg["id"]: pkg for pkg in meta["packages"]}
     nodes = {node["id"]: node for node in meta["resolve"]["nodes"]}
     members = set(meta["workspace_members"])
-    pending = [key for key in members if packages[key]["name"] in RELEASE_ROOTS]
+    pending = [key for key in members if packages[key]["name"] == RELEASE_ROOT]
     seen = set()
     while pending:
         key = pending.pop()

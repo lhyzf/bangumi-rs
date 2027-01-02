@@ -32,6 +32,6 @@ cargo build --locked --release -p bangumi
 python3 scripts/macos.py
 ```
 
-DMG 输出到 `dist/assets/`。`Bangumi.app` 使用同一可执行文件提供图形界面、[CLI 和 MCP](cli.md)，命令行模式的首个参数为 `--cli`，MCP 使用 `--mcp`。
+DMG 输出到 `dist/assets/`。`Bangumi.app` 由同一个程序提供图形界面和 [MCP](mcp.md)，使用 `--mcp` 启动服务。
 
 脚本从[透明图标](../resources/icons)生成 `Bangumi.icns`，对应用做 ad-hoc 签名并验证签名、命令入口和磁盘映像。应用未经 Apple 公证。

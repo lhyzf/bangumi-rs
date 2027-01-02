@@ -1,23 +1,101 @@
-//! The tool surface: names, descriptions, argument schemas, and the mapping
-//! from a call's arguments to one [`Command`] of the CLI table (the two
-//! entry points share one implementation). Adapted in shape from Argus
-//! `automation/tools.rs`; sizes and dates follow the API, and `null` in an
-//! answer means not measured or not applicable.
+//! MCP tool names, input schemas and validated tasks. Adapted from Argus
+//! `automation/tools.rs`. The session checks permissions before dispatch.
 
+use bangumi_core::models::{CollectionStatusType, EpStatusType, SubjectType};
 use bangumi_view_logic::ai_access::audit::Tool;
 use serde_json::{Value, json};
 
-use crate::commands::{
-    Command, EpisodeTarget, parse_collection_status, parse_ep_status, parse_kind,
-};
-
-/// What one tool call becomes.
+/// One validated tool call.
 #[derive(Debug, Clone, PartialEq)]
 pub enum Task {
-    /// One command of the CLI table.
-    Cmd(Command),
-    /// `get_overview`: the account, the cache and the clock together.
     Overview,
+    Progress,
+    Collections {
+        kind: SubjectType,
+    },
+    Calendar,
+    Search {
+        query: String,
+        kind: Option<SubjectType>,
+    },
+    Subject {
+        id: i64,
+        include_air_sites: bool,
+    },
+    AirSites {
+        id: i64,
+    },
+    EpSet {
+        subject: i64,
+        ep: f64,
+        status: EpStatusType,
+    },
+    SeenThrough {
+        subject: i64,
+        target: EpisodeTarget,
+    },
+    CollectionSet {
+        subject: i64,
+        status: CollectionStatusType,
+        rating: Option<i64>,
+        comment: Option<String>,
+    },
+    CacheSize,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum EpisodeTarget {
+    Number(f64),
+    Id(i64),
+}
+
+impl EpisodeTarget {
+    pub(crate) fn number(value: Option<f64>) -> Result<Self, String> {
+        value
+            .filter(|n| n.is_finite() && *n >= 0.)
+            .map(Self::Number)
+            .ok_or_else(|| "集数需要非负数字".into())
+    }
+
+    pub(crate) fn id(value: Option<i64>) -> Result<Self, String> {
+        value
+            .filter(|id| *id > 0)
+            .map(Self::Id)
+            .ok_or_else(|| "章节 ID 需要正整数".into())
+    }
+}
+
+/// `anime|book|music|game|real` → the subject type.
+fn parse_kind(value: &str) -> Result<SubjectType, String> {
+    match value {
+        "anime" => Ok(SubjectType::Anime),
+        "book" => Ok(SubjectType::Book),
+        "music" => Ok(SubjectType::Music),
+        "game" => Ok(SubjectType::Game),
+        "real" => Ok(SubjectType::Real),
+        _ => Err("未知类目（anime|book|music|game|real）".into()),
+    }
+}
+
+fn parse_ep_status(value: &str) -> Result<EpStatusType, String> {
+    match value {
+        "watched" => Ok(EpStatusType::Watched),
+        "queue" => Ok(EpStatusType::Queue),
+        "drop" => Ok(EpStatusType::Drop),
+        "remove" => Ok(EpStatusType::Remove),
+        _ => Err("未知章节状态（watched|queue|drop|remove）".into()),
+    }
+}
+
+fn parse_collection_status(value: &str) -> Result<CollectionStatusType, String> {
+    match value {
+        "wish" => Ok(CollectionStatusType::Wish),
+        "collect" => Ok(CollectionStatusType::Collect),
+        "do" => Ok(CollectionStatusType::Do),
+        "on_hold" => Ok(CollectionStatusType::OnHold),
+        "dropped" => Ok(CollectionStatusType::Dropped),
+        _ => Err("未知收藏状态（wish|collect|do|on_hold|dropped）".into()),
+    }
 }
 
 /// A call that cannot be dispatched.
@@ -33,9 +111,7 @@ pub enum CallError {
 pub fn is_write(task: &Task) -> bool {
     matches!(
         task,
-        Task::Cmd(
-            Command::EpSet { .. } | Command::SeenThrough { .. } | Command::CollectionSet { .. }
-        )
+        Task::EpSet { .. } | Task::SeenThrough { .. } | Task::CollectionSet { .. }
     )
 }
 
@@ -189,13 +265,13 @@ pub(super) fn query_tool(tool: Option<Tool>, arguments: &Value) -> Result<Task, 
     };
     let task = match tool.ok_or(CallError::Unknown)? {
         Tool::GetOverview => Task::Overview,
-        Tool::GetProgress => Task::Cmd(Command::Progress),
-        Tool::GetCalendar => Task::Cmd(Command::Calendar),
-        Tool::GetCacheSize => Task::Cmd(Command::CacheSize),
-        Tool::ListCollections => Task::Cmd(Command::Collections {
+        Tool::GetProgress => Task::Progress,
+        Tool::GetCalendar => Task::Calendar,
+        Tool::GetCacheSize => Task::CacheSize,
+        Tool::ListCollections => Task::Collections {
             kind: parse_kind(&string("kind")?).map_err(CallError::Arguments)?,
-        }),
-        Tool::SearchSubjects => Task::Cmd(Command::Search {
+        },
+        Tool::SearchSubjects => Task::Search {
             query: string("query")?,
             kind: match arg("type") {
                 Some(value) => Some(
@@ -203,18 +279,18 @@ pub(super) fn query_tool(tool: Option<Tool>, arguments: &Value) -> Result<Task, 
                 ),
                 None => None,
             },
-        }),
-        Tool::GetSubject => Task::Cmd(Command::Subject {
+        },
+        Tool::GetSubject => Task::Subject {
             id: subject_id("id")?,
             include_air_sites: match arg("include_air_sites") {
                 None => false,
                 Some(Value::Bool(value)) => *value,
                 Some(_) => return Err(CallError::Arguments("include_air_sites 需要布尔值".into())),
             },
-        }),
-        Tool::GetAirSites => Task::Cmd(Command::AirSites {
+        },
+        Tool::GetAirSites => Task::AirSites {
             id: subject_id("id")?,
-        }),
+        },
         Tool::MarkEpisodesWatchedThrough => {
             let subject = subject_id("subject")?;
             if arguments.as_object().is_some_and(|args| {
@@ -231,14 +307,14 @@ pub(super) fn query_tool(tool: Option<Tool>, arguments: &Value) -> Result<Task, 
                 _ => Err("请仅指定 episode 或 episode_id 之一".into()),
             }
             .map_err(CallError::Arguments)?;
-            Task::Cmd(Command::SeenThrough { subject, target })
+            Task::SeenThrough { subject, target }
         }
-        Tool::SetEpisodeStatus => Task::Cmd(Command::EpSet {
+        Tool::SetEpisodeStatus => Task::EpSet {
             subject: number("subject")? as i64,
             ep: number("episode")?,
             status: parse_ep_status(&string("status")?).map_err(CallError::Arguments)?,
-        }),
-        Tool::SetCollectionStatus => Task::Cmd(Command::CollectionSet {
+        },
+        Tool::SetCollectionStatus => Task::CollectionSet {
             subject: number("subject")? as i64,
             status: parse_collection_status(&string("status")?).map_err(CallError::Arguments)?,
             rating: match arg("rating") {
@@ -246,7 +322,7 @@ pub(super) fn query_tool(tool: Option<Tool>, arguments: &Value) -> Result<Task, 
                 None => None,
             },
             comment: arg("comment").and_then(Value::as_str).map(str::to_string),
-        }),
+        },
     };
     Ok(task)
 }
@@ -254,7 +330,6 @@ pub(super) fn query_tool(tool: Option<Tool>, arguments: &Value) -> Result<Task, 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use bangumi_core::models::{CollectionStatusType, EpStatusType, SubjectType};
 
     #[test]
     fn every_tool_dispatches_and_writes_are_marked() {
@@ -330,7 +405,7 @@ mod tests {
         }
         assert_eq!(
             query("get_air_sites", &json!({"id": 42})).unwrap(),
-            Task::Cmd(Command::AirSites { id: 42 })
+            Task::AirSites { id: 42 }
         );
     }
 
@@ -351,24 +426,24 @@ mod tests {
     }
 
     #[test]
-    fn arguments_map_to_the_cli_table() {
+    fn tool_arguments_map_to_typed_tasks() {
         assert_eq!(
             query(
                 "set_episode_status",
                 &json!({"subject": 1, "episode": 5.0, "status": "watched"})
             )
             .unwrap(),
-            Task::Cmd(Command::EpSet {
+            Task::EpSet {
                 subject: 1,
                 ep: 5.0,
                 status: EpStatusType::Watched,
-            })
+            }
         );
         assert_eq!(
             query("list_collections", &json!({"kind": "book"})).unwrap(),
-            Task::Cmd(Command::Collections {
+            Task::Collections {
                 kind: SubjectType::Book,
-            })
+            }
         );
         assert_eq!(
             query(
@@ -376,12 +451,12 @@ mod tests {
                 &json!({"subject": 2, "status": "on_hold", "rating": 7})
             )
             .unwrap(),
-            Task::Cmd(Command::CollectionSet {
+            Task::CollectionSet {
                 subject: 2,
                 status: CollectionStatusType::OnHold,
                 rating: Some(7),
                 comment: None,
-            })
+            }
         );
     }
 }

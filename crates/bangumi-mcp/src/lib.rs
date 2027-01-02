@@ -21,18 +21,15 @@ use serde_json::{Value, json};
 
 use self::tools::{CallError, Task};
 
-pub mod answers;
-pub mod backend;
+mod answers;
+mod backend;
 pub mod tools;
 
 pub use backend::ServiceBackend;
 
-/// The `mcp` entry point (also `bangumi --mcp`): build the shared service,
-/// refuse to serve while the settings keep the interface off, then answer
-/// on standard input until the client hangs up.
+/// Serve the desktop profile on stdio only when AI access is enabled.
 pub fn run_stdio(demo: bool) -> Result<(), String> {
-    let (service, store) = crate::commands::build_service(demo)?;
-    let mut backend = ServiceBackend::new(service, store);
+    let mut backend = ServiceBackend::open(demo)?;
     let started = Instant::now();
     if let Err(message) = backend.access() {
         Session::default().log(
@@ -78,7 +75,7 @@ const INVALID_PARAMS: i64 = -32602;
 pub trait Backend {
     /// The answer to a task; an error is told to the model as the tool's
     /// result (not logged in, the write tools are off, the API refused).
-    fn ask(&mut self, task: &Task) -> Result<Value, String>;
+    fn ask(&mut self, task: Task) -> Result<Value, String>;
     /// Unix milliseconds (the overview's current time).
     fn now(&self) -> i64;
     /// Seconds east of UTC in local time at that moment.
@@ -335,7 +332,7 @@ fn call(
     {
         return (Ok(told(message, true)), Some(ErrorKind::WriteDisabled));
     }
-    match backend.ask(&task) {
+    match backend.ask(task) {
         Ok(answer) => (Ok(told(answer.to_string(), false)), None),
         Err(message) => (Ok(told(message, true)), Some(ErrorKind::ToolFailed)),
     }
@@ -349,7 +346,6 @@ fn told(text: String, error: bool) -> Value {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::commands::Command;
 
     struct Fake {
         asked: Vec<Task>,
@@ -358,8 +354,8 @@ mod tests {
     }
 
     impl Backend for Fake {
-        fn ask(&mut self, task: &Task) -> Result<Value, String> {
-            self.asked.push(task.clone());
+        fn ask(&mut self, task: Task) -> Result<Value, String> {
+            self.asked.push(task);
             self.answer.clone()
         }
 
@@ -424,7 +420,7 @@ mod tests {
             json!([])
         );
         assert_eq!(replies[3]["result"], json!({}));
-        assert_eq!(backend.asked, vec![Task::Cmd(Command::Calendar)]);
+        assert_eq!(backend.asked, vec![Task::Calendar]);
         assert_eq!(backend.log.len(), 4);
         assert!(backend.log.iter().all(|record| record["client"] == "test"));
     }
@@ -569,7 +565,7 @@ mod tests {
             writes: Vec<Value>,
         }
         impl Backend for Gated {
-            fn ask(&mut self, _task: &Task) -> Result<Value, String> {
+            fn ask(&mut self, _task: Task) -> Result<Value, String> {
                 Ok(json!({"ok": true}))
             }
             fn now(&self) -> i64 {

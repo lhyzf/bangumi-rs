@@ -704,8 +704,8 @@ version = "1.0.0"
 dependencies = [
  "accesskit 0.24.1",
  "bangumi-app",
- "bangumi-cli",
  "bangumi-core",
+ "bangumi-mcp",
  "bangumi-view-logic",
  "embed-resource",
  "futures",
@@ -740,21 +740,21 @@ dependencies = [
 ]
 
 [[package]]
-name = "bangumi-cli"
+name = "bangumi-core"
+version = "1.0.0"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "bangumi-mcp"
 version = "1.0.0"
 dependencies = [
  "bangumi-app",
  "bangumi-core",
  "bangumi-view-logic",
  "chrono",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "bangumi-core"
-version = "1.0.0"
-dependencies = [
  "serde",
  "serde_json",
 ]

@@ -69,18 +69,13 @@ def check_entry_points(app: Path, home: Path) -> None:
     profile.mkdir(parents=True)
     (profile / "settings.json").write_text('{"mcpEnabled":true}', encoding="utf-8")
     env = dict(os.environ, HOME=str(home))
-    cli = subprocess.run([exe, "--cli", "--demo", "cache-size"], env=env,
-                         capture_output=True, check=True, timeout=15)
-    require(json.loads(cli.stdout) == {"cache_bytes": 0}, "unexpected CLI response")
-    invalid = subprocess.run([exe, "--cli", "--demo", "unknown"], env=env,
-                             capture_output=True, timeout=15)
-    require(invalid.returncode == 2 and not invalid.stdout
-            and "bangumi --cli" in json.loads(invalid.stderr)["error"], "incorrect CLI usage")
     query = b'{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_cache_size"}}\n'
     mcp = subprocess.run([exe, "--demo", "--mcp"], env=env, input=query,
                          capture_output=True, check=True, timeout=15)
-    require(json.loads(mcp.stdout)["result"]["isError"] is False, "MCP stdio failed")
-    require(not (profile / "gui.lock").exists(), "console mode started the GUI")
+    result = json.loads(mcp.stdout)["result"]
+    require(result["isError"] is False and json.loads(result["content"][0]["text"]) == {"cache_bytes": 0},
+            "MCP cache query failed")
+    require(not (profile / "gui.lock").exists(), "MCP started the GUI")
 
 
 def dmg(work: Path, source: Path) -> Path:
@@ -89,7 +84,7 @@ def dmg(work: Path, source: Path) -> Path:
     icon(work, app)
     subprocess.run(["plutil", "-lint", app / "Contents/Info.plist"], check=True)
     subprocess.run(["lipo", app / "Contents/MacOS/bangumi", "-verify_arch", "arm64"], check=True)
-    # One identity for the GUI, CLI and MCP. This still provides no Developer ID.
+    # The GUI and MCP share the same Keychain identity. This is not a Developer ID.
     subprocess.run(["codesign", "--force", "--sign", "-", "--timestamp=none", app], check=True)
     subprocess.run(["codesign", "--verify", "--deep", "--strict", app], check=True)
     check_entry_points(app, work / "home")

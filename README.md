@@ -4,7 +4,7 @@
 
 查看每周放送时间表，记录追番和阅读进度，搜索条目，管理收藏、评分和吐槽。
 
-[下载](https://github.com/lhyzf/bangumi-rs/releases) · [更新日志](changelog/CHANGELOG.md) · [CLI 与 MCP](docs/cli.md) · [隐私说明](PRIVACY.md)
+[下载](https://github.com/lhyzf/bangumi-rs/releases) · [更新日志](changelog/CHANGELOG.md) · [MCP](docs/mcp.md) · [隐私说明](PRIVACY.md)
 
 ![进度页，使用演示数据和示意封面](screenshots/01-progress.webp)
 

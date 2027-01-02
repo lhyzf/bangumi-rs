@@ -1,18 +1,10 @@
 [package]
-name = "bangumi-cli"
-description = "Command-line interface over the Bangumi service layer (JSON in/out)"
+name = "bangumi-mcp"
+description = "Bangumi MCP server over standard input and output"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
-
-[lib]
-name = "bangumi_cli"
-path = "src/lib.rs"
-
-[[bin]]
-name = "bangumi-cli"
-path = "src/main.rs"
 
 [dependencies]
 bangumi-core.workspace = true

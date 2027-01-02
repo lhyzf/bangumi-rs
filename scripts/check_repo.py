@@ -11,10 +11,10 @@ ROOT = Path(__file__).resolve().parents[1]
 CORE = "bangumi-core"
 VIEW = "bangumi-view-logic"
 APP = "bangumi-app"
-CLI = "bangumi-cli"
+MCP = "bangumi-mcp"
 EDGES = {
     CORE: set(), VIEW: {CORE}, APP: {CORE, VIEW},
-    CLI: {CORE, VIEW, APP}, "bangumi": {CORE, VIEW, APP, CLI},
+    MCP: {CORE, VIEW, APP}, "bangumi": {CORE, VIEW, APP, MCP},
 }
 
 
@@ -24,6 +24,10 @@ def layers():
     packages = {p["name"]: p for p in metadata["packages"]}
     if packages.keys() != EDGES.keys():
         yield "Update the workspace dependency policy in scripts/check_repo.py"
+    binaries = [(name, target["name"]) for name, package in packages.items()
+                for target in package["targets"] if "bin" in target["kind"]]
+    if binaries != [("bangumi", "bangumi")]:
+        yield "The desktop application must be the only workspace executable"
     for name, package in packages.items():
         for dep in package["dependencies"]:
             target = dep["name"]

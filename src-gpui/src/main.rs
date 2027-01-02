@@ -1,4 +1,4 @@
-//! Desktop entry point. CLI, MCP and packaging modes use inherited pipes.
+//! Desktop entry point. MCP and packaging probes use inherited pipes.
 
 #![cfg_attr(target_os = "windows", windows_subsystem = "windows")]
 
@@ -12,11 +12,6 @@ use std::process::ExitCode;
 
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().collect();
-    // Route before parsing desktop flags: CLI arguments may themselves look
-    // like GUI options, and console commands must not claim a GUI instance.
-    if cfg!(target_os = "macos") && args.get(1).is_some_and(|arg| arg == "--cli") {
-        return bangumi_cli::run(&args[2..], "bangumi --cli");
-    }
     // Packaging probes must never open a profile or register the callback.
     if args.get(1).map(String::as_str) == Some("--bangumi-package-info") {
         // A shell can close the output pipe as soon as it launches a GUI.
@@ -35,9 +30,26 @@ fn main() -> ExitCode {
         return ExitCode::SUCCESS;
     }
     let demo = args.iter().any(|a| a == "--demo") || std::env::var("BANGUMI_DEMO").is_ok();
-    // `bangumi --mcp`: the same MCP server as `bangumi-cli mcp`, on stdio.
+    // An unsupported launch mode must not open a window or acquire the GUI lock.
+    if let Some(mode) = args.get(1)
+        && mode.starts_with("--")
+        && !matches!(
+            mode.as_str(),
+            "--mcp"
+                | "--demo"
+                | "--page"
+                | "--modal"
+                | "--subject"
+                | "--width"
+                | "--height"
+                | "--network-debug"
+        )
+    {
+        let _ = writeln!(io::stderr().lock(), "unsupported launch option");
+        return ExitCode::from(2);
+    }
     if args.iter().any(|a| a == "--mcp") {
-        if let Err(message) = bangumi_cli::mcp::run_stdio(demo) {
+        if let Err(message) = bangumi_mcp::run_stdio(demo) {
             let _ = writeln!(
                 io::stderr().lock(),
                 "{}",
@@ -111,8 +123,8 @@ fn main() -> ExitCode {
         .iter()
         .find(|a| bangumi_view_logic::login::is_redirect_url(a))
         .cloned();
-    // Keep ownership until the event loop exits. CLI and stdio modes do not
-    // claim the window, and a secondary GUI never initializes the service.
+    // Keep ownership until the event loop exits. A secondary GUI never
+    // initializes the service.
     let _owner = match bangumi_app::protocol::RedirectServer::start_or_forward(
         &data_dir,
         bangumi_app::protocol::RedirectInbox::shared().clone(),
